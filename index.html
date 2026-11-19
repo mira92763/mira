@@ -566,6 +566,49 @@ body.booting::after{background:linear-gradient(90deg,transparent,var(--accent),t
  .view.active,.bubble{animation:none!important}
 }
 
+
+/* MIRA profile refresh */
+#profile .profile-category-tabs{background:color-mix(in srgb,var(--panel) 88%,var(--bg));border-color:color-mix(in srgb,var(--accent) 20%,var(--line));border-radius:16px;padding:5px;gap:6px}
+#profile .profile-category-tab{border-radius:12px;min-height:44px}
+#profile .profile-category-tab.active{background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 28%,var(--panel2)),var(--panel2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 42%,transparent),0 5px 18px color-mix(in srgb,var(--accent) 13%,transparent);color:var(--text)}
+.mira-profile-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;padding:32px 18px 25px;margin:0 0 16px;border:1px solid color-mix(in srgb,var(--accent) 36%,var(--line));border-radius:24px;background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 25%,transparent),transparent 58%),linear-gradient(155deg,color-mix(in srgb,var(--panel2) 88%,var(--accent) 12%),var(--panel));box-shadow:0 14px 38px color-mix(in srgb,var(--bg) 30%,transparent)}
+.mira-profile-hero:before,.mira-profile-hero:after{content:"";position:absolute;z-index:-1;pointer-events:none;border:1px solid color-mix(in srgb,var(--accent) 22%,transparent);border-radius:50%;width:300px;height:170px;transform:rotate(-18deg)}
+.mira-profile-hero:before{left:-190px;bottom:-115px}.mira-profile-hero:after{right:-190px;top:-115px}
+.mira-profile-mark{position:absolute;z-index:-1;left:22px;top:12px;font-size:116px;line-height:1;font-weight:950;letter-spacing:-12px;color:color-mix(in srgb,var(--accent) 13%,transparent);transform:rotate(-12deg);pointer-events:none}
+.mira-profile-avatar-wrap{position:relative;margin-bottom:14px;padding:5px;border-radius:50%;background:linear-gradient(145deg,#c5b7ff,var(--accent),var(--accent2));box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent),0 8px 30px color-mix(in srgb,var(--accent) 35%,transparent)}
+#profile .profile-avatar{width:104px;height:104px;margin:0;border:3px solid var(--panel);font-size:34px;box-shadow:none}
+.mira-profile-online{position:absolute;right:3px;bottom:5px;width:17px;height:17px;border-radius:50%;background:#55d98c;border:3px solid var(--panel)}
+.mira-profile-hero h2{font-size:23px;line-height:1.2;margin:0 0 7px;font-weight:850;letter-spacing:-.35px}
+#profile .profile-handles{margin:0;gap:7px}
+.mira-profile-nick{font-size:14px;font-weight:750;color:var(--accent)}
+#profile .profile-handles .alias-list{margin:0}
+.mira-profile-caption{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:6px 10px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--panel));border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line));font-size:9px;letter-spacing:1.8px;font-weight:850;color:var(--muted)}
+.mira-profile-status-dot{width:6px;height:6px;border-radius:50%;background:#55d98c;box-shadow:0 0 9px #55d98c}
+.mira-profile-details{padding:4px 20px;margin-bottom:15px;border-radius:20px;background:linear-gradient(145deg,color-mix(in srgb,var(--panel) 96%,var(--accent) 4%),var(--panel))}
+.mira-profile-detail{display:flex;align-items:center;justify-content:space-between;gap:15px;padding:16px 0;border-bottom:1px solid color-mix(in srgb,var(--line) 78%,transparent)}
+.mira-profile-detail:last-child{border-bottom:0}
+.mira-profile-label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin-bottom:5px}
+.mira-profile-value{margin:0;color:var(--text);font-size:15px;font-weight:650;overflow-wrap:anywhere}
+.mira-profile-detail-icon{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:12px;color:var(--accent);font-size:20px;background:color-mix(in srgb,var(--accent) 13%,var(--panel2));border:1px solid color-mix(in srgb,var(--accent) 18%,var(--line))}
+.mira-profile-edit{border-radius:20px;padding:19px 20px;margin-bottom:15px}
+.mira-profile-edit-heading{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.mira-profile-edit-heading h3{font-size:16px;margin:0 0 4px}
+.mira-profile-edit-heading>span{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 15%,var(--panel2));color:var(--accent);font-size:19px}
+.mira-profile-edit .profile-form{margin:15px 0 0;max-width:none}
+.mira-profile-edit .profile-actions{justify-content:stretch}
+.mira-profile-edit .profile-actions .btn{width:100%}
+#profile .elite-panel{border-radius:20px;padding:18px}
+#profile .elite-form{display:flex;gap:8px;flex-wrap:wrap}
+#profile .elite-form .field{flex:1;min-width:150px}
+#publicProfileModal .profile-modal-card{background:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 58%),var(--panel);border-color:color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:24px}
+#publicProfileModal .profile-avatar{border:3px solid color-mix(in srgb,var(--accent) 65%,var(--line));box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 12%,transparent),0 8px 24px color-mix(in srgb,var(--accent) 25%,transparent)}
+@media(max-width:760px){
+ #profile .profile-category-tabs{position:sticky;top:0;z-index:3;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+ .mira-profile-hero{padding:27px 14px 22px;border-radius:21px}
+ .mira-profile-details{padding:3px 16px}
+ .mira-profile-edit{padding:16px}
+}
+
 </style>
 </head>
 <body class="booting">
@@ -613,17 +656,31 @@ body.booting::after{background:linear-gradient(90deg,transparent,var(--accent),t
     <div class="notice">MIRA 0.9 · Ответы на сообщения, индикатор набора текста и улучшенные статусы присутствия.</div>
    </section>
    <section class="view" id="profile">
-    <div class="heading"><h1>Профиль</h1></div>
+    <div class="heading"><div><h1>Профиль</h1><div class="muted small">Твоя страница в MIRA</div></div></div>
     <div class="profile-category-tabs" role="tablist" aria-label="Категории профиля"><button type="button" class="profile-category-tab active" id="profileMainTab" aria-selected="true">◉ Профиль</button><button type="button" class="profile-category-tab" id="profileGiftsTab" aria-selected="false">🎁 Подарки</button></div>
     <div id="profileCategoryMain">
-    <div class="box profile-card"><div class="avatar profile-avatar" id="profileAvatar">M</div><h2 id="profileName" style="margin:0 0 4px">Пользователь</h2><div class="profile-handles"><div class="muted" id="profileNick">@username</div><div class="alias-list" id="profileAliases" aria-label="Дополнительные имена"></div></div><p class="muted small" id="profileBio"></p><p class="muted small" id="profileEmail"></p><div class="notice">Профиль хранится в базе MIRA.</div>
-     <form class="profile-form" id="profileForm">
-      <div class="formrow"><label for="editDisplayName">Имя</label><input class="field" id="editDisplayName" maxlength="40" required></div>
-      <div class="formrow"><label for="editUsername">Никнейм</label><input class="field" id="editUsername" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required><div class="muted small">3–20 символов: латинские буквы, цифры и _</div></div>
-      <div class="formrow"><label for="editBio">О себе</label><textarea class="field" id="editBio" maxlength="160" placeholder="Немного о себе (до 160 символов)"></textarea></div>
-      <div class="formrow"><label for="avatarFile">Фотография профиля (JPG, PNG или WebP, до 5 МБ)</label><input class="field" id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"></div>
-      <div class="profile-actions"><button class="btn" id="saveProfileBtn">Сохранить профиль</button></div>
-     </form>
+     <div class="mira-profile-hero">
+      <div class="mira-profile-mark" aria-hidden="true">M</div>
+      <div class="mira-profile-avatar-wrap"><div class="avatar profile-avatar" id="profileAvatar">M</div><span class="mira-profile-online" aria-label="Активный аккаунт"></span></div>
+      <h2 id="profileName">Пользователь</h2>
+      <div class="profile-handles"><div class="mira-profile-nick" id="profileNick">@username</div><div class="alias-list" id="profileAliases" aria-label="Дополнительные имена"></div></div>
+      <div class="mira-profile-caption"><span class="mira-profile-status-dot"></span> MIRA PROFILE</div>
+     </div>
+     <div class="box mira-profile-details">
+      <div class="mira-profile-detail"><div><span class="mira-profile-label">О себе</span><p id="profileBio" class="mira-profile-value mira-profile-bio"></p></div><span class="mira-profile-detail-icon">✦</span></div>
+      <div class="mira-profile-detail"><div><span class="mira-profile-label">Аккаунт</span><p id="profileEmail" class="mira-profile-value">—</p></div><span class="mira-profile-detail-icon">◎</span></div>
+      <div class="mira-profile-detail"><div><span class="mira-profile-label">Платформа</span><p class="mira-profile-value">MIRA Messenger</p></div><span class="mira-profile-detail-icon">◈</span></div>
+     </div>
+     <div class="box mira-profile-edit">
+      <div class="mira-profile-edit-heading"><div><h3>Настроить профиль</h3><p class="muted small">Измени имя, никнейм или информацию о себе</p></div><span>✎</span></div>
+      <form class="profile-form" id="profileForm">
+       <div class="formrow"><label for="editDisplayName">Имя</label><input class="field" id="editDisplayName" maxlength="40" required></div>
+       <div class="formrow"><label for="editUsername">Никнейм</label><input class="field" id="editUsername" minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" required><div class="muted small">3–20 символов: латинские буквы, цифры и _</div></div>
+       <div class="formrow"><label for="editBio">О себе</label><textarea class="field" id="editBio" maxlength="160" placeholder="Немного о себе (до 160 символов)"></textarea></div>
+       <div class="formrow"><label for="avatarFile">Фотография профиля (JPG, PNG или WebP, до 5 МБ)</label><input class="field" id="avatarFile" type="file" accept="image/jpeg,image/png,image/webp"></div>
+       <div class="profile-actions"><button class="btn" id="saveProfileBtn">Сохранить профиль</button></div>
+      </form>
+     </div>
      <div class="elite-panel" id="myAliasesPanel">
       <h3>✦ MIRA Elite Names</h3>
       <div class="muted small">Дополнительные имена твоего аккаунта. Все они ведут на один профиль. До 3 имён.</div>
@@ -632,11 +689,10 @@ body.booting::after{background:linear-gradient(90deg,transparent,var(--accent),t
       <div class="muted small" id="myAliasesStatus" style="margin-top:8px">Одно дополнительное имя — 500 MIRA Coins. Для команды MIRA добавление бесплатно. Удаление имени не возвращает монеты.</div>
      </div>
     </div>
-    </div>
     <div id="profileCategoryGifts" class="hidden">
-    <div class="heading"><div><h1>Коллекция подарков</h1><div class="muted small">Уникальные подарки, которые тебе отправили</div></div><button class="btn secondary" id="refreshGiftsBtn" type="button">Обновить</button></div>
-    <div class="box mira-wallet-box"><div><div class="muted small">ТВОЙ БАЛАНС</div><div class="mira-wallet-balance"><span>✦</span><b id="miraCoinBalance">—</b><small>MIRA Coins</small></div><div class="muted small" id="miraWalletHint">Внутренняя валюта MIRA</div></div><button class="btn" id="claimDailyCoins" type="button">Получить +20 M</button></div><div class="box gift-collection-box"><div class="gift-collection-top"><div><div class="muted small" id="giftCollectionCount">Загружаем коллекцию...</div><div class="gift-collection-stats" id="giftCollectionStats"></div></div><div class="gift-collection-tools"><input class="field" id="myGiftSearch" type="search" placeholder="Поиск в коллекции..."><select class="field" id="myGiftSort" aria-label="Сортировка коллекции"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="rarity">По редкости</option><option value="name">По названию</option></select></div></div><div class="gift-filter-row" id="myGiftFilters"><button type="button" class="gift-filter active" data-owned-filter="all">Все</button><button type="button" class="gift-filter" data-owned-filter="common">Обычные</button><button type="button" class="gift-filter" data-owned-filter="rare">Редкие</button><button type="button" class="gift-filter" data-owned-filter="epic">Эпические</button><button type="button" class="gift-filter" data-owned-filter="legendary">Легендарные</button></div><div class="gift-grid" id="myGiftCollection"></div></div>
-    <div class="notice">Каждый подарок получает собственный серийный номер. Покупки оплачиваются MIRA Coins. <b>Продажа:</b> в течение 24 часов с момента получения можно вернуть подарок в обмен на <b>85% от его первоначальной стоимости</b>. Это правило действует и для подарков, которые уже находятся в твоей коллекции. После продажи подарок исчезает из коллекции, а монеты сразу поступают на баланс.</div>
+     <div class="heading"><div><h1>Коллекция подарков</h1><div class="muted small">Уникальные подарки, которые тебе отправили</div></div><button class="btn secondary" id="refreshGiftsBtn" type="button">Обновить</button></div>
+     <div class="box mira-wallet-box"><div><div class="muted small">ТВОЙ БАЛАНС</div><div class="mira-wallet-balance"><span>✦</span><b id="miraCoinBalance">—</b><small>MIRA Coins</small></div><div class="muted small" id="miraWalletHint">Внутренняя валюта MIRA</div></div><button class="btn" id="claimDailyCoins" type="button">Получить +20 M</button></div><div class="box gift-collection-box"><div class="gift-collection-top"><div><div class="muted small" id="giftCollectionCount">Загружаем коллекцию...</div><div class="gift-collection-stats" id="giftCollectionStats"></div></div><div class="gift-collection-tools"><input class="field" id="myGiftSearch" type="search" placeholder="Поиск в коллекции..."><select class="field" id="myGiftSort" aria-label="Сортировка коллекции"><option value="newest">Сначала новые</option><option value="oldest">Сначала старые</option><option value="rarity">По редкости</option><option value="name">По названию</option></select></div></div><div class="gift-filter-row" id="myGiftFilters"><button type="button" class="gift-filter active" data-owned-filter="all">Все</button><button type="button" class="gift-filter" data-owned-filter="common">Обычные</button><button type="button" class="gift-filter" data-owned-filter="rare">Редкие</button><button type="button" class="gift-filter" data-owned-filter="epic">Эпические</button><button type="button" class="gift-filter" data-owned-filter="legendary">Легендарные</button></div><div class="gift-grid" id="myGiftCollection"></div></div>
+     <div class="notice">Каждый подарок получает собственный серийный номер. Покупки оплачиваются MIRA Coins. <b>Продажа:</b> в течение 24 часов с момента получения можно вернуть подарок в обмен на <b>85% от его первоначальной стоимости</b>. Это правило действует и для подарков, которые уже находятся в твоей коллекции. После продажи подарок исчезает из коллекции, а монеты сразу поступают на баланс.</div>
     </div>
    </section>
    <section class="view" id="settings">
