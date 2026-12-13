@@ -53,9 +53,9 @@ input[type=range]{width:100%;accent-color:var(--lime)}input[type=file]{display:n
    
   </section>
   <section class="panel"><h3>УПРАВЛЕНИЕ</h3>
-   <div class="row"><label for="window">Переднее стекло</label><span id="windowVal">30%</span></div><input id="window" type="range" min="0" max="100" value="30">
+   <div class="row"><label for="window">Стёкла · опущены ↔ подняты</label><span id="windowVal">30%</span></div><input id="window" type="range" min="0" max="100" value="30">
    <div class="controls"><button id="gasBtn">ГАЗ / БЕРНАУТ</button><button id="gearBtn">ПЕРЕДАЧА +</button></div>
-   <div class="small">На телефоне удерживай кнопку газа. В гонке нажимай передачу по мере роста оборотов.</div>
+   <div class="small">Ползунок поднимает и опускает боковые стёкла обеих машин. При поднятых стёклах музыка снаружи звучит глуше, при опущенных — ярче и громче по верхним частотам. На телефоне удерживай газ.</div>
    <div id="status">Двигатель ждёт запуска.</div>
   </section>
   <section class="panel"><h3>ГАРАЖ И СОБЫТИЯ</h3>
@@ -88,7 +88,7 @@ function initAudio(){
  updateAudio();
  if(audio.state==='suspended')audio.resume();
 }
-function updateAudio(){if(!audio)return;master.gain.setTargetAtTime(S.volume,audio.currentTime,.08);bassFilter.gain.setTargetAtTime(S.bass,audio.currentTime,.08);lowpass.frequency.setTargetAtTime(700+S.window*12500,audio.currentTime,.12);}
+function updateAudio(){if(!audio)return;master.gain.setTargetAtTime(S.volume,audio.currentTime,.08);bassFilter.gain.setTargetAtTime(S.bass,audio.currentTime,.08);lowpass.frequency.setTargetAtTime(13200-S.window*8200,audio.currentTime,.12);}
 function engineSound(){if(!audio)return;const t=audio.currentTime;engineOsc.frequency.setTargetAtTime(24+Math.min(S.rpm,12000)/220+(S.exhaust?-4:0),t,.12);engineGain.gain.setTargetAtTime(.025+Math.min(S.rpm,12000)/36000,t,.12);}
 function tone(freq,dur,type='sine',vol=.15,when=0){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,audio.currentTime+when);g.gain.exponentialRampToValueAtTime(vol,audio.currentTime+when+.01);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+when+dur);o.connect(g);g.connect(music);o.start(audio.currentTime+when);o.stop(audio.currentTime+when+dur+.03);}
 function startBeat(){initAudio();if(!audio)return;stopBeat();beatStep=0;beatTimer=setInterval(()=>{const s=beatStep++%8;tone(s%2===0?55:82,.13,'sine',.34);if(s%2===0)tone(1200,.035,'square',.025,.01);if(s===2||s===6)tone(180,.07,'triangle',.1,.04);},60000/132/2);say('Демо-бит 132 BPM играет.');}
@@ -145,43 +145,100 @@ function person(x,y,k){
  ctx.strokeStyle='#b9a17c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-12,-39);ctx.lineTo(-19,-20);ctx.moveTo(12,-39);ctx.lineTo(19,-20);ctx.stroke();ctx.restore();
 }
 function crowd(){for(let i=0;i<11;i++){const x=225+i*43;person(x,430,i)}}
-function wheel(x,y,r){
- ctx.fillStyle='#05070b';ctx.beginPath();ctx.arc(x,y,r+5,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#aeb8c5';ctx.beginPath();ctx.arc(x,y,r*.76,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#4d5968';ctx.beginPath();ctx.arc(x,y,r*.58,0,Math.PI*2);ctx.fill();
- ctx.strokeStyle='#d8e0e8';ctx.lineWidth=Math.max(3,r*.11);
- for(let i=0;i<6;i++){let a=i*Math.PI/3+S.phase*.12;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*r*.12,y+Math.sin(a)*r*.12);ctx.lineTo(x+Math.cos(a)*r*.68,y+Math.sin(a)*r*.68);ctx.stroke()}
- ctx.fillStyle='#202833';ctx.beginPath();ctx.arc(x,y,r*.16,0,Math.PI*2);ctx.fill();ctx.fillStyle='#c8d1dc';ctx.beginPath();ctx.arc(x,y,r*.08,0,Math.PI*2);ctx.fill();
+function alloyWheel(x,y,r,style='sport'){
+ ctx.fillStyle='#05070a';ctx.beginPath();ctx.arc(x,y,r+3,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#171d25';ctx.beginPath();ctx.arc(x,y,r*.88,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#8793a1';ctx.lineWidth=r*.09;ctx.beginPath();ctx.arc(x,y,r*.77,0,Math.PI*2);ctx.stroke();
+ ctx.fillStyle='#bac4d0';ctx.beginPath();ctx.arc(x,y,r*.69,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#647181';ctx.beginPath();ctx.arc(x,y,r*.56,0,Math.PI*2);ctx.fill();
+ ctx.strokeStyle='#e3e9ef';ctx.lineWidth=Math.max(2,r*.105);ctx.lineCap='round';
+ const count=style==='nine'?8:5;
+ for(let i=0;i<count;i++){const ang=i*Math.PI*2/count+(style==='nine'?0:S.phase*.035);ctx.beginPath();ctx.moveTo(x+Math.cos(ang)*r*.15,y+Math.sin(ang)*r*.15);ctx.lineTo(x+Math.cos(ang)*r*.61,y+Math.sin(ang)*r*.61);ctx.stroke()}
+ ctx.fillStyle='#303b49';ctx.beginPath();ctx.arc(x,y,r*.18,0,Math.PI*2);ctx.fill();
+ for(let i=0;i<5;i++){const ang=i*Math.PI*2/5;ctx.fillStyle='#edf1f5';ctx.beginPath();ctx.arc(x+Math.cos(ang)*r*.27,y+Math.sin(ang)*r*.27,r*.035,0,Math.PI*2);ctx.fill()}
+ ctx.fillStyle='#242d39';ctx.beginPath();ctx.arc(x,y,r*.105,0,Math.PI*2);ctx.fill();
 }
-function car(x,y,color,scale=1,black=false){
- ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.translate(0,Math.sin(S.phase*20)*S.shake);
- // shadow
- ctx.fillStyle='rgba(0,0,0,.8)';ctx.beginPath();ctx.ellipse(0,0,190,20,0,0,Math.PI*2);ctx.fill();
- // body: long lowered 2112 silhouette
- ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(-184,-34);ctx.lineTo(-162,-68);ctx.lineTo(-125,-83);ctx.lineTo(-70,-91);ctx.lineTo(75,-91);ctx.lineTo(125,-70);ctx.lineTo(158,-58);ctx.lineTo(185,-43);ctx.lineTo(190,-17);ctx.lineTo(178,-8);ctx.lineTo(-181,-8);ctx.closePath();ctx.fill();ctx.strokeStyle='#59616c';ctx.lineWidth=3;ctx.stroke();
- // lower side skirt
- ctx.fillStyle='#090d13';ctx.fillRect(-173,-17,344,12);
- // windows, dark tint
- ctx.fillStyle='#080e1a';ctx.beginPath();ctx.moveTo(-119,-69);ctx.lineTo(-105,-82);ctx.lineTo(-69,-86);ctx.lineTo(-12,-86);ctx.lineTo(-12,-62);ctx.lineTo(-127,-62);ctx.closePath();ctx.fill();
- ctx.beginPath();ctx.moveTo(-4,-86);ctx.lineTo(73,-86);ctx.lineTo(111,-68);ctx.lineTo(120,-62);ctx.lineTo(-4,-62);ctx.closePath();ctx.fill();
- ctx.strokeStyle='#3e4858';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-3,-86);ctx.lineTo(-3,-18);ctx.moveTo(119,-64);ctx.lineTo(119,-18);ctx.stroke();
- // door seams and handles
- ctx.strokeStyle='#242d39';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-2,-58);ctx.lineTo(-2,-17);ctx.moveTo(105,-58);ctx.lineTo(105,-17);ctx.stroke();
- ctx.fillStyle='#8994a4';ctx.fillRect(-28,-48,19,4);ctx.fillRect(77,-48,19,4);
- // front/rear lights
- ctx.fillStyle='#f2e7c7';ctx.fillRect(168,-46,17,14);ctx.fillStyle='#ffae35';ctx.fillRect(164,-46,6,14);
- ctx.fillStyle='#ed3542';ctx.fillRect(-184,-45,10,20);ctx.fillStyle='#ffbf4d';ctx.fillRect(-178,-42,5,13);
- // spoiler for black 2112
- if(black){ctx.fillStyle='#070a0f';ctx.fillRect(-160,-102,294,7);ctx.fillRect(120,-110,8,18);ctx.fillRect(-163,-108,8,16);ctx.fillStyle='#1a202a';ctx.fillRect(-151,-99,280,3)}
- // low stance, alloy wheels
- ctx.fillStyle='#080b10';ctx.fillRect(-174,-20,348,9);wheel(-112,-8,29);wheel(120,-8,29);
- // front light beam
- if(black){ctx.save();ctx.globalAlpha=.13;ctx.fillStyle='#ffe7a4';ctx.beginPath();ctx.moveTo(183,-44);ctx.lineTo(350,-5);ctx.lineTo(350,62);ctx.lineTo(183,-28);ctx.closePath();ctx.fill();ctx.restore()}
+function lada2109(){
+ ctx.save();ctx.translate(250,493);ctx.scale(.88,.88);
+ // contact shadow and lowered burgundy body
+ ctx.fillStyle='rgba(0,0,0,.8)';ctx.beginPath();ctx.ellipse(0,0,190,17,0,0,Math.PI*2);ctx.fill();
+ const body=ctx.createLinearGradient(0,-95,0,-5);body.addColorStop(0,'#8e2944');body.addColorStop(.42,'#681b31');body.addColorStop(1,'#310e1c');
+ ctx.fillStyle=body;ctx.beginPath();
+ ctx.moveTo(-185,-29);ctx.lineTo(-178,-57);ctx.lineTo(-158,-67);ctx.lineTo(-125,-69);
+ ctx.lineTo(-95,-104);ctx.lineTo(-57,-112);ctx.lineTo(54,-112);ctx.lineTo(91,-93);
+ ctx.lineTo(125,-70);ctx.lineTo(167,-64);ctx.lineTo(184,-48);ctx.lineTo(187,-20);
+ ctx.lineTo(177,-10);ctx.lineTo(-178,-10);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#a34a61';ctx.lineWidth=2.5;ctx.stroke();
+ // roof and hatch profile of VAZ-2109
+ ctx.fillStyle='#101722';ctx.beginPath();ctx.moveTo(-91,-105);ctx.lineTo(-75,-130);ctx.lineTo(47,-130);ctx.lineTo(88,-96);ctx.lineTo(74,-88);ctx.lineTo(-104,-88);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#9b5366';ctx.lineWidth=3;ctx.stroke();
+ // rear quarter window, rear door glass and front door glass
+ ctx.fillStyle='#08111d';
+ ctx.beginPath();ctx.moveTo(-84,-105);ctx.lineTo(-70,-124);ctx.lineTo(-40,-124);ctx.lineTo(-40,-91);ctx.lineTo(-96,-91);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(-34,-124);ctx.lineTo(42,-124);ctx.lineTo(74,-94);ctx.lineTo(-34,-94);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(-28,-89);ctx.lineTo(76,-89);ctx.lineTo(88,-78);ctx.lineTo(88,-70);ctx.lineTo(-28,-70);ctx.closePath();ctx.fill();
+ // window lift: glass rises from beltline as S.window increases
+ const gh=48*S.window;
+ if(gh>1){ctx.save();ctx.globalAlpha=.78;ctx.fillStyle='#172c42';ctx.beginPath();ctx.moveTo(-84,-72);ctx.lineTo(-84,-72-gh);ctx.lineTo(84,-72-gh);ctx.lineTo(84,-72);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(164,202,228,.55)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-82,-72-gh+5);ctx.lineTo(80,-72-gh+5);ctx.stroke();ctx.restore()}
+ ctx.strokeStyle='#3f5265';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-34,-126);ctx.lineTo(-34,-70);ctx.moveTo(48,-124);ctx.lineTo(48,-70);ctx.stroke();
+ // door panel, handles and rub strips
+ ctx.strokeStyle='#401522';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-34,-69);ctx.lineTo(-34,-13);ctx.moveTo(79,-68);ctx.lineTo(79,-13);ctx.stroke();
+ ctx.fillStyle='#b8a2a8';ctx.fillRect(-18,-58,17,3);ctx.fillRect(57,-58,17,3);
+ ctx.strokeStyle='#a94b63';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-164,-34);ctx.lineTo(164,-34);ctx.stroke();
+ // bumpers and classic 2109 front/rear lamps
+ ctx.fillStyle='#171b22';ctx.fillRect(-188,-30,25,11);ctx.fillRect(164,-31,27,12);
+ ctx.fillStyle='#d9e3e8';ctx.fillRect(171,-52,14,15);ctx.fillStyle='#f7dca4';ctx.fillRect(183,-50,5,12);
+ ctx.fillStyle='#e63a4c';ctx.fillRect(-183,-54,9,23);ctx.fillStyle='#ffb34e';ctx.fillRect(-174,-51,5,17);
+ // grille, front plate, rear plate
+ ctx.fillStyle='#171d26';ctx.fillRect(179,-46,7,9);ctx.fillStyle='#9ba6b3';ctx.fillRect(183,-24,8,5);
+ ctx.fillStyle='#d2d7dd';ctx.fillRect(-160,-22,35,5);
+ // lowered suspension and wheels
+ ctx.fillStyle='#151a21';ctx.fillRect(-170,-15,340,8);
+ alloyWheel(-118,-8,25,'nine');alloyWheel(121,-8,25,'nine');
+ // highlights on burgundy panels
+ ctx.globalAlpha=.35;ctx.strokeStyle='#e68ba0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-158,-60);ctx.lineTo(-112,-63);ctx.lineTo(-87,-97);ctx.moveTo(93,-83);ctx.lineTo(150,-58);ctx.stroke();ctx.globalAlpha=1;
  ctx.restore();
 }
-function lada9(){
- car(250,493,'#681b31',.88,false);
- ctx.save();ctx.globalAlpha=.16;ctx.fillStyle='#ffd778';ctx.beginPath();ctx.moveTo(405,460);ctx.lineTo(520,430);ctx.lineTo(520,530);ctx.closePath();ctx.fill();ctx.restore();
+function lada2112(){
+ ctx.save();ctx.translate(800,590);ctx.scale(1.95,1.95);ctx.translate(0,Math.sin(S.phase*20)*S.shake);
+ ctx.fillStyle='rgba(0,0,0,.82)';ctx.beginPath();ctx.ellipse(0,0,194,17,0,0,Math.PI*2);ctx.fill();
+ const body=ctx.createLinearGradient(0,-112,0,-5);body.addColorStop(0,'#343a43');body.addColorStop(.2,'#111720');body.addColorStop(.55,'#05080d');body.addColorStop(1,'#020407');
+ ctx.fillStyle=body;ctx.beginPath();
+ // recognizable 2112 five-door hatch: short hood, steep windshield and sloping rear hatch
+ ctx.moveTo(-188,-29);ctx.lineTo(-183,-57);ctx.lineTo(-162,-68);ctx.lineTo(-130,-70);
+ ctx.lineTo(-101,-105);ctx.lineTo(-75,-119);ctx.lineTo(48,-119);ctx.lineTo(83,-106);
+ ctx.lineTo(126,-74);ctx.lineTo(158,-65);ctx.lineTo(184,-48);ctx.lineTo(190,-20);
+ ctx.lineTo(180,-10);ctx.lineTo(-181,-10);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#555f6e';ctx.lineWidth=2.4;ctx.stroke();
+ // windows: rear hatch glass, rear door and front door, all deep tint
+ ctx.fillStyle='#050b14';ctx.beginPath();ctx.moveTo(-96,-105);ctx.lineTo(-73,-115);ctx.lineTo(-43,-115);ctx.lineTo(-43,-79);ctx.lineTo(-119,-79);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(-37,-115);ctx.lineTo(43,-115);ctx.lineTo(75,-103);ctx.lineTo(111,-78);ctx.lineTo(-37,-78);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(-30,-75);ctx.lineTo(113,-75);ctx.lineTo(119,-68);ctx.lineTo(119,-61);ctx.lineTo(-30,-61);ctx.closePath();ctx.fill();
+ // windows roll down/up: glass pane slides vertically in door openings
+ const pane=48*S.window;
+ if(pane>1){ctx.save();ctx.globalAlpha=.92;ctx.fillStyle='#102239';ctx.beginPath();ctx.moveTo(-30,-61);ctx.lineTo(-30,-61-pane);ctx.lineTo(116,-61-pane);ctx.lineTo(116,-61);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(150,190,220,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-26,-61-pane+5);ctx.lineTo(112,-61-pane+5);ctx.stroke();ctx.restore()}
+ // black B/C pillars and window trim
+ ctx.strokeStyle='#394554';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-39,-116);ctx.lineTo(-39,-14);ctx.moveTo(76,-104);ctx.lineTo(76,-14);ctx.moveTo(-121,-77);ctx.lineTo(-121,-20);ctx.stroke();
+ // hatch seam, door gaps, handles
+ ctx.strokeStyle='#202a36';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-40,-59);ctx.lineTo(-40,-14);ctx.moveTo(82,-58);ctx.lineTo(82,-14);ctx.moveTo(-180,-39);ctx.lineTo(179,-39);ctx.stroke();
+ ctx.fillStyle='#8995a5';ctx.fillRect(-20,-53,18,3);ctx.fillRect(95,-53,17,3);
+ // understated black roof spoiler and roof rail line
+ ctx.fillStyle='#05070b';ctx.fillRect(-153,-123,225,5);ctx.fillRect(-157,-125,5,15);ctx.fillRect(68,-125,5,15);
+ // front headlamp cluster: clear lens, amber indicator, grille and bumper
+ ctx.fillStyle='#d8e0e5';ctx.fillRect(171,-50,16,13);ctx.fillStyle='#fff0c8';ctx.fillRect(173,-48,11,8);ctx.fillStyle='#ff9f35';ctx.fillRect(165,-49,6,12);
+ ctx.fillStyle='#080d14';ctx.fillRect(177,-34,11,7);ctx.fillStyle='#151c26';ctx.fillRect(182,-24,9,7);
+ // rear 2112 tall red lamp cluster
+ ctx.fillStyle='#b71f32';ctx.fillRect(-187,-57,11,26);ctx.fillStyle='#f05242';ctx.fillRect(-185,-55,7,10);ctx.fillStyle='#f6d5a1';ctx.fillRect(-185,-43,7,6);
+ // side skirt, mirrors and trim
+ ctx.fillStyle='#05080d';ctx.fillRect(-176,-17,350,9);ctx.fillStyle='#080c13';ctx.fillRect(-80,-82,8,5);
+ ctx.fillStyle='#171e28';ctx.beginPath();ctx.moveTo(-126,-74);ctx.lineTo(-114,-81);ctx.lineTo(-101,-77);ctx.lineTo(-105,-70);ctx.closePath();ctx.fill();
+ // very low stance, dark five-spoke alloys
+ alloyWheel(-119,-8,29,'sport');alloyWheel(125,-8,29,'sport');
+ // subtle body reflections, not chrome
+ ctx.globalAlpha=.25;ctx.strokeStyle='#8c9aaa';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-154,-64);ctx.lineTo(-124,-68);ctx.lineTo(-98,-101);ctx.moveTo(-28,-121);ctx.lineTo(43,-121);ctx.lineTo(80,-105);ctx.stroke();ctx.globalAlpha=1;
+ // headlight spill
+ ctx.save();ctx.globalAlpha=.13;ctx.fillStyle='#ffe6a5';ctx.beginPath();ctx.moveTo(185,-48);ctx.lineTo(360,-8);ctx.lineTo(360,55);ctx.lineTo(185,-27);ctx.closePath();ctx.fill();ctx.restore();
+ ctx.restore();
 }
 function policeCar(){if(S.police<=0)return;car(S.policeX,560,'#d7dce0',.72,false);ctx.fillStyle='#172b49';ctx.fillRect(S.policeX-95,510,190,22);ctx.fillStyle='#d31d2b';ctx.fillRect(S.policeX-20,482,20,9);ctx.fillStyle='#267bff';ctx.fillRect(S.policeX,482,20,9);ctx.globalAlpha=.5+Math.sin(S.phase*12)*.4;ctx.fillStyle='#ff2222';ctx.fillRect(S.policeX-20,478,20,6);ctx.fillStyle='#268bff';ctx.fillRect(S.policeX,478,20,6);ctx.globalAlpha=1}
 function interior(){ctx.fillStyle='#090c12';ctx.fillRect(0,0,W,H);let grad=ctx.createLinearGradient(0,350,0,720);grad.addColorStop(0,'#2d343b');grad.addColorStop(1,'#090b0f');ctx.fillStyle=grad;ctx.fillRect(0,330,W,390);
@@ -202,7 +259,7 @@ function particles(dt){for(let i=S.smoke.length-1;i>=0;i--){let p=S.smoke[i];p.x
 function puff(x,y,n=2){for(let i=0;i<n&&S.smoke.length<100;i++)S.smoke.push({x,y,vx:-25-Math.random()*30,vy:-10-Math.random()*30,life:.8+Math.random()*.7,r:5+Math.random()*8})}
 function drawParticles(){for(const p of S.smoke){ctx.globalAlpha=clamp(p.life,0,1)*.35;ctx.fillStyle='#aeb5bc';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;for(const p of S.sparks){ctx.globalAlpha=clamp(p.life*3,0,1);ctx.fillStyle='#ffb44d';ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1}
 function bubble(t,x,y){ctx.font='bold 15px Arial';let w=ctx.measureText(t).width+26;rounded(x-w/2,y-31,w,28,8,'#f3edda');ctx.fillStyle='#18202a';ctx.textAlign='center';ctx.fillText(t,x,y-12);ctx.textAlign='left'}
-function draw(){ctx.clearRect(0,0,W,H);sky();club();road();crowd();lada9();car(800,590,'#080a0d',1.95,true);drawParticles();
+function draw(){ctx.clearRect(0,0,W,H);sky();club();road();crowd();lada9();lada2112();drawParticles();
  // Large in-game dashboard panels inspired by the reference image
  rounded(38,38,455,96,24,'rgba(8,12,24,.92)');ctx.strokeStyle='#46546a';ctx.lineWidth=4;ctx.strokeRect(40,40,451,92);
  ctx.fillStyle='#168b55';ctx.beginPath();ctx.arc(84,86,24,0,Math.PI*2);ctx.fill();text('₽',84,96,30,'#effff4','center');text(Math.floor(S.money).toLocaleString('ru-RU')+' ₽',132,101,40,'#f4f6fb');
