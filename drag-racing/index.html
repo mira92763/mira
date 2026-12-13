@@ -220,7 +220,7 @@ function lada2112(){
 function policeCar(){if(S.police<=0)return;car(S.policeX,560,'#d7dce0',.72,false);ctx.fillStyle='#172b49';ctx.fillRect(S.policeX-95,510,190,22);ctx.fillStyle='#d31d2b';ctx.fillRect(S.policeX-20,482,20,9);ctx.fillStyle='#267bff';ctx.fillRect(S.policeX,482,20,9);ctx.globalAlpha=.5+Math.sin(S.phase*12)*.4;ctx.fillStyle='#ff2222';ctx.fillRect(S.policeX-20,478,20,6);ctx.fillStyle='#268bff';ctx.fillRect(S.policeX,478,20,6);ctx.globalAlpha=1}
 function interior(){ctx.fillStyle='#090c12';ctx.fillRect(0,0,W,H);let grad=ctx.createLinearGradient(0,350,0,720);grad.addColorStop(0,'#2d343b');grad.addColorStop(1,'#090b0f');ctx.fillStyle=grad;ctx.fillRect(0,330,W,390);
  // windshield view
- ctx.save();ctx.beginPath();ctx.moveTo(120,55);ctx.lineTo(1160,55);ctx.lineTo(1260,410);ctx.lineTo(20,410);ctx.closePath();ctx.clip();sky();club();road();lada9();crowd();ctx.restore();
+ ctx.save();ctx.beginPath();ctx.moveTo(120,55);ctx.lineTo(1160,55);ctx.lineTo(1260,410);ctx.lineTo(20,410);ctx.closePath();ctx.clip();sky();club();road();lada2109();crowd();ctx.restore();
  ctx.fillStyle='#111820';ctx.beginPath();ctx.moveTo(0,410);ctx.lineTo(1280,410);ctx.lineTo(1280,720);ctx.lineTo(0,720);ctx.fill();
  // dash
  ctx.fillStyle='#252b31';ctx.beginPath();ctx.moveTo(0,450);ctx.quadraticCurveTo(640,350,1280,450);ctx.lineTo(1280,720);ctx.lineTo(0,720);ctx.fill();
@@ -236,7 +236,7 @@ function particles(dt){for(let i=S.smoke.length-1;i>=0;i--){let p=S.smoke[i];p.x
 function puff(x,y,n=2){for(let i=0;i<n&&S.smoke.length<100;i++)S.smoke.push({x,y,vx:-25-Math.random()*30,vy:-10-Math.random()*30,life:.8+Math.random()*.7,r:5+Math.random()*8})}
 function drawParticles(){for(const p of S.smoke){ctx.globalAlpha=clamp(p.life,0,1)*.35;ctx.fillStyle='#aeb5bc';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;for(const p of S.sparks){ctx.globalAlpha=clamp(p.life*3,0,1);ctx.fillStyle='#ffb44d';ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1}
 function bubble(t,x,y){ctx.font='bold 15px Arial';let w=ctx.measureText(t).width+26;rounded(x-w/2,y-31,w,28,8,'#f3edda');ctx.fillStyle='#18202a';ctx.textAlign='center';ctx.fillText(t,x,y-12);ctx.textAlign='left'}
-function draw(){ctx.clearRect(0,0,W,H);sky();club();road();crowd();lada9();lada2112();drawParticles();
+function draw(){ctx.clearRect(0,0,W,H);sky();club();road();crowd();lada2109();lada2112();drawParticles();
 if(S.toastTime>0)bubble(S.toast,640,165)
  if(S.mode==='race'&&S.race){rounded(20,80,330,92,8,'#07101dcc');text('402 М • '+Math.floor(S.dist)+' м',38,110,20,'#b7ff5a');text('СКОРОСТЬ '+Math.round(S.speed)+' км/ч',38,140,17);text('ПЕРЕДАЧА '+S.gear,38,164,15)}
 }
