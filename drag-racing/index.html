@@ -10,9 +10,9 @@
 header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:10px 14px;background:#111720;border-bottom:1px solid #35404e}
 .brand{font-weight:900;letter-spacing:2px;color:var(--lime)}.money{font-weight:900;color:#ffd56a}
 button,.filebtn{border:1px solid #536173;background:#202a36;color:#fff;padding:9px 12px;border-radius:7px;font-weight:700;cursor:pointer}
-button:hover,.filebtn:hover{border-color:var(--lime);color:var(--lime)}button:disabled{opacity:.4}
+button:hover,.filebtn:hover{border-color:var(--lime);color:var(--lime)}button:disabled{opacity:.4}button:active,.filebtn:active{transform:translateY(1px)}
 main{max-width:1280px;margin:auto;padding:10px}
-#stage{position:relative;background:#05070c;border:1px solid #394554;border-radius:10px;overflow:hidden}
+#stage{position:relative;background:#05070c;border:1px solid #394554;border-radius:12px;overflow:hidden;box-shadow:0 16px 42px rgba(0,0,0,.42)}
 canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
 #hud{display:none}
 .pill{background:#071019c9;border:1px solid #607080;padding:6px 9px;border-radius:6px}
@@ -20,8 +20,8 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
 #overlay .box{max-width:520px;background:#121923;border:1px solid #657384;border-radius:12px;padding:24px;box-shadow:0 10px 50px #000}
 h1{margin:0 0 10px;color:var(--lime);font-size:clamp(23px,4vw,40px)}.sub{color:#bac5d2;margin-bottom:18px}
 #panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:10px}
-.panel{background:var(--panel);border:1px solid #354252;border-radius:9px;padding:12px}
-.panel h3{margin:0 0 10px;color:var(--lime);font-size:15px}
+.panel{background:linear-gradient(145deg,#151c26,#0d1219);border:1px solid #354252;border-radius:12px;padding:14px;box-shadow:0 8px 22px rgba(0,0,0,.2)}
+.panel h3{margin:0 0 12px;color:var(--lime);font-size:14px;letter-spacing:.8px;border-bottom:1px solid #2d3948;padding-bottom:8px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0}
 input[type=range]{width:100%;accent-color:var(--lime)}input[type=file]{display:none}
 #status{min-height:22px;color:#ffd56a;margin-top:8px}
@@ -160,61 +160,87 @@ function alloyWheel(x,y,r,style='sport'){
 }
 function lada2109(){
  ctx.save();ctx.translate(250,493);ctx.scale(.88,.88);
- // 2109: square five-door hatch, short upright rear and sharply defined roof
- ctx.fillStyle='rgba(0,0,0,.8)';ctx.beginPath();ctx.ellipse(0,0,194,17,0,0,Math.PI*2);ctx.fill();
- let g=ctx.createLinearGradient(0,-130,0,-8);g.addColorStop(0,'#a84460');g.addColorStop(.28,'#79233e');g.addColorStop(1,'#360d1d');
- ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-188,-22);ctx.lineTo(-188,-62);ctx.lineTo(-178,-72);ctx.lineTo(-143,-74);ctx.lineTo(-108,-116);ctx.lineTo(-88,-126);ctx.lineTo(43,-126);ctx.lineTo(79,-115);ctx.lineTo(112,-79);ctx.lineTo(165,-70);ctx.lineTo(184,-54);ctx.lineTo(188,-20);ctx.lineTo(178,-9);ctx.lineTo(-178,-9);ctx.closePath();ctx.fill();ctx.strokeStyle='#c06b80';ctx.lineWidth=3;ctx.stroke();
- // roof/hatch glass and front side glass
- ctx.fillStyle='#050b15';ctx.beginPath();ctx.moveTo(-101,-115);ctx.lineTo(-83,-121);ctx.lineTo(-42,-121);ctx.lineTo(-42,-82);ctx.lineTo(-129,-82);ctx.closePath();ctx.fill();
- ctx.beginPath();ctx.moveTo(-35,-121);ctx.lineTo(38,-121);ctx.lineTo(68,-112);ctx.lineTo(101,-82);ctx.lineTo(-35,-82);ctx.closePath();ctx.fill();
- ctx.strokeStyle='#647487';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-39,-123);ctx.lineTo(-39,-78);ctx.moveTo(67,-111);ctx.lineTo(83,-79);ctx.stroke();
- // glass sheen
- ctx.strokeStyle='rgba(174,209,232,.5)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-91,-114);ctx.lineTo(-52,-114);ctx.moveTo(-25,-114);ctx.lineTo(32,-114);ctx.stroke();
- // door seams, handles, side moulding
- ctx.strokeStyle='#431522';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-39,-79);ctx.lineTo(-39,-15);ctx.moveTo(76,-78);ctx.lineTo(76,-15);ctx.stroke();
- ctx.fillStyle='#d2c3c6';ctx.fillRect(-20,-66,18,4);ctx.fillRect(51,-66,18,4);
- ctx.strokeStyle='#b44d68';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-163,-39);ctx.lineTo(160,-39);ctx.stroke();
- // front end, rectangular 2109 headlamp, amber indicator, grille and bumper
- ctx.fillStyle='#171d25';ctx.fillRect(169,-53,18,20);ctx.fillStyle='#e7edf0';ctx.fillRect(172,-50,12,13);ctx.fillStyle='#ffb14d';ctx.fillRect(184,-49,5,14);
- ctx.fillStyle='#111820';ctx.fillRect(179,-29,11,7);ctx.fillStyle='#9da7b3';ctx.fillRect(177,-19,14,7);
- // rear vertical combination lamp and bumper
- ctx.fillStyle='#cf263e';ctx.fillRect(-188,-59,9,27);ctx.fillStyle='#f1a34b';ctx.fillRect(-179,-54,5,12);ctx.fillStyle='#171c24';ctx.fillRect(-190,-29,24,10);
- // lowered stance and classic multi-spoke wheels
- ctx.fillStyle='#111720';ctx.fillRect(-171,-15,343,8);
+ // Compact, angular VAZ-2109 profile: upright hatch, flat roof, squared nose.
+ ctx.fillStyle='rgba(0,0,0,.62)';ctx.beginPath();ctx.ellipse(0,1,196,14,0,0,Math.PI*2);ctx.fill();
+ const body=ctx.createLinearGradient(0,-132,0,-5);
+ body.addColorStop(0,'#a94b60');body.addColorStop(.24,'#84283f');body.addColorStop(.58,'#651a31');body.addColorStop(1,'#300b18');
+ ctx.fillStyle=body;ctx.beginPath();
+ ctx.moveTo(-190,-20);ctx.lineTo(-190,-62);ctx.lineTo(-181,-72);ctx.lineTo(-143,-76);
+ ctx.lineTo(-111,-119);ctx.lineTo(-98,-128);ctx.lineTo(39,-128);ctx.lineTo(61,-124);
+ ctx.lineTo(88,-98);ctx.lineTo(108,-78);ctx.lineTo(161,-72);ctx.lineTo(181,-62);
+ ctx.lineTo(190,-47);ctx.lineTo(190,-19);ctx.lineTo(180,-10);ctx.lineTo(-180,-10);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#c66d80';ctx.lineWidth=2.5;ctx.stroke();
+ // Rear hatch glass and front door glass, separated by the B-pillar.
+ ctx.fillStyle='#07101a';ctx.beginPath();ctx.moveTo(-105,-117);ctx.lineTo(-95,-122);ctx.lineTo(-49,-122);ctx.lineTo(-49,-83);ctx.lineTo(-133,-83);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(-42,-122);ctx.lineTo(34,-122);ctx.lineTo(54,-118);ctx.lineTo(91,-83);ctx.lineTo(-42,-83);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#536477';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-45,-124);ctx.lineTo(-45,-79);ctx.moveTo(58,-117);ctx.lineTo(76,-81);ctx.stroke();
+ ctx.strokeStyle='rgba(185,215,235,.42)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-95,-116);ctx.lineTo(-58,-116);ctx.moveTo(-30,-116);ctx.lineTo(28,-116);ctx.stroke();
+ // Door seams, handles, waist moulding and mirror.
+ ctx.strokeStyle='#481827';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-43,-80);ctx.lineTo(-43,-15);ctx.moveTo(75,-80);ctx.lineTo(75,-15);ctx.stroke();
+ ctx.fillStyle='#d7c6ca';ctx.fillRect(-24,-66,17,3);ctx.fillRect(49,-66,17,3);
+ ctx.strokeStyle='#b85c72';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(-163,-39);ctx.lineTo(163,-39);ctx.stroke();
+ ctx.fillStyle='#252b32';ctx.beginPath();ctx.moveTo(-55,-82);ctx.lineTo(-45,-90);ctx.lineTo(-31,-87);ctx.lineTo(-35,-80);ctx.closePath();ctx.fill();
+ // Distinct squared 2109 nose: rectangular headlamps, grille, indicator and bumpers.
+ ctx.fillStyle='#20262e';ctx.fillRect(174,-57,17,25);
+ ctx.fillStyle='#dfe8e9';ctx.fillRect(177,-54,11,18);
+ ctx.fillStyle='#fff4d8';ctx.fillRect(179,-52,7,9);
+ ctx.fillStyle='#ed9b43';ctx.fillRect(188,-52,5,16);
+ ctx.fillStyle='#111820';ctx.fillRect(177,-29,14,7);
+ ctx.fillStyle='#89939e';ctx.fillRect(173,-19,20,7);
+ // Rear vertical lamp stack and black bumper.
+ ctx.fillStyle='#161c24';ctx.fillRect(-192,-29,27,11);
+ ctx.fillStyle='#b82039';ctx.fillRect(-190,-62,10,31);
+ ctx.fillStyle='#e65a4e';ctx.fillRect(-188,-59,6,11);
+ ctx.fillStyle='#f0a24b';ctx.fillRect(-188,-46,6,8);
+ ctx.fillStyle='#d9dce0';ctx.fillRect(-188,-36,6,5);
+ // Low side skirt and period-style multi-spoke wheels.
+ ctx.fillStyle='#171d25';ctx.fillRect(-169,-14,337,7);
  alloyWheel(-119,-8,26,'nine');alloyWheel(121,-8,26,'nine');
- // mirror and panel highlights
- ctx.fillStyle='#1b2531';ctx.fillRect(-49,-83,15,6);ctx.strokeStyle='rgba(255,185,199,.38)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-158,-67);ctx.lineTo(-112,-70);ctx.lineTo(-88,-112);ctx.moveTo(91,-93);ctx.lineTo(151,-67);ctx.stroke();
+ // Subtle body reflections.
+ ctx.strokeStyle='rgba(255,195,205,.32)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-158,-68);ctx.lineTo(-116,-73);ctx.lineTo(-96,-113);ctx.moveTo(99,-91);ctx.lineTo(151,-69);ctx.stroke();
  ctx.restore();
 }
 function lada2112(){
- ctx.save();ctx.translate(800,590);ctx.scale(1.95,1.95);ctx.translate(0,Math.sin(S.phase*20)*S.shake);
- // long low VAZ-2112 five-door hatchback silhouette
- ctx.fillStyle='rgba(0,0,0,.85)';ctx.beginPath();ctx.ellipse(0,0,196,17,0,0,Math.PI*2);ctx.fill();
- const g=ctx.createLinearGradient(0,-124,0,-6);g.addColorStop(0,'#444b56');g.addColorStop(.18,'#1b222d');g.addColorStop(.6,'#080c12');g.addColorStop(1,'#020407');
- ctx.fillStyle=g;ctx.beginPath();ctx.moveTo(-190,-22);ctx.lineTo(-188,-58);ctx.lineTo(-172,-70);ctx.lineTo(-135,-74);ctx.lineTo(-103,-112);ctx.lineTo(-73,-124);ctx.lineTo(45,-124);ctx.lineTo(83,-111);ctx.lineTo(129,-78);ctx.lineTo(163,-69);ctx.lineTo(185,-53);ctx.lineTo(191,-20);ctx.lineTo(181,-9);ctx.lineTo(-181,-9);ctx.closePath();ctx.fill();ctx.strokeStyle='#687383';ctx.lineWidth=2.8;ctx.stroke();
- // rear hatch glass, rear door glass and front door glass
- ctx.fillStyle='#020811';ctx.beginPath();ctx.moveTo(-98,-110);ctx.lineTo(-73,-119);ctx.lineTo(-45,-119);ctx.lineTo(-45,-83);ctx.lineTo(-124,-83);ctx.closePath();ctx.fill();
- ctx.beginPath();ctx.moveTo(-39,-119);ctx.lineTo(42,-119);ctx.lineTo(76,-108);ctx.lineTo(111,-81);ctx.lineTo(-39,-81);ctx.closePath();ctx.fill();
- ctx.beginPath();ctx.moveTo(-33,-77);ctx.lineTo(112,-77);ctx.lineTo(121,-69);ctx.lineTo(121,-63);ctx.lineTo(-33,-63);ctx.closePath();ctx.fill();
- // window lift visibly follows the slider
+ ctx.save();ctx.translate(800,590);ctx.scale(1.95,1.95);
+ // VAZ-2112: long five-door hatchback, sloping rear hatch and rounded front.
+ ctx.fillStyle='rgba(0,0,0,.72)';ctx.beginPath();ctx.ellipse(0,1,196,15,0,0,Math.PI*2);ctx.fill();
+ const body=ctx.createLinearGradient(0,-126,0,-7);
+ body.addColorStop(0,'#343b45');body.addColorStop(.16,'#202630');body.addColorStop(.48,'#0b1017');body.addColorStop(.82,'#05080d');body.addColorStop(1,'#010204');
+ ctx.fillStyle=body;ctx.beginPath();
+ ctx.moveTo(-190,-20);ctx.lineTo(-190,-56);ctx.quadraticCurveTo(-185,-71,-164,-74);
+ ctx.lineTo(-137,-77);ctx.quadraticCurveTo(-119,-101,-99,-116);
+ ctx.quadraticCurveTo(-85,-127,-62,-127);ctx.lineTo(34,-127);
+ ctx.quadraticCurveTo(62,-125,83,-109);ctx.lineTo(125,-78);
+ ctx.quadraticCurveTo(148,-72,174,-68);ctx.quadraticCurveTo(190,-61,192,-42);
+ ctx.lineTo(190,-20);ctx.quadraticCurveTo(185,-9,171,-9);ctx.lineTo(-174,-9);
+ ctx.quadraticCurveTo(-188,-10,-190,-20);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#566170';ctx.lineWidth=2.5;ctx.stroke();
+ // Rear quarter glass and two side windows with dark factory tint.
+ ctx.fillStyle='#020811';ctx.beginPath();ctx.moveTo(-130,-78);ctx.lineTo(-99,-114);ctx.quadraticCurveTo(-87,-122,-68,-122);ctx.lineTo(-48,-122);ctx.lineTo(-48,-82);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(-42,-122);ctx.lineTo(27,-122);ctx.quadraticCurveTo(53,-120,73,-104);ctx.lineTo(104,-81);ctx.lineTo(-42,-81);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#566171';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(-45,-124);ctx.lineTo(-45,-78);ctx.moveTo(76,-106);ctx.lineTo(91,-80);ctx.stroke();
+ // Window glass rises from the belt line according to the cabin slider.
  const glass=48*S.window;
- if(glass>1){ctx.save();ctx.globalAlpha=.95;ctx.fillStyle='#12263c';ctx.beginPath();ctx.moveTo(-30,-62);ctx.lineTo(-30,-62-glass);ctx.lineTo(117,-62-glass);ctx.lineTo(117,-62);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(175,213,238,.65)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-26,-62-glass+4);ctx.lineTo(113,-62-glass+4);ctx.stroke();ctx.restore()}
- // B and C pillars, hatch edge, door seams
- ctx.strokeStyle='#566171';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-41,-121);ctx.lineTo(-41,-13);ctx.moveTo(78,-109);ctx.lineTo(78,-13);ctx.moveTo(-125,-81);ctx.lineTo(-125,-16);ctx.stroke();
- ctx.strokeStyle='#252e3a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-41,-62);ctx.lineTo(-41,-13);ctx.moveTo(83,-62);ctx.lineTo(83,-13);ctx.moveTo(-180,-39);ctx.lineTo(179,-39);ctx.stroke();
- ctx.fillStyle='#aab4c1';ctx.fillRect(-22,-55,19,3);ctx.fillRect(96,-55,18,3);
- // roof spoiler, mirror and side skirt
- ctx.fillStyle='#030509';ctx.fillRect(-158,-129,236,6);ctx.fillRect(-160,-129,6,15);ctx.fillRect(74,-129,6,15);
- ctx.fillStyle='#151d29';ctx.beginPath();ctx.moveTo(-133,-78);ctx.lineTo(-119,-85);ctx.lineTo(-105,-80);ctx.lineTo(-110,-73);ctx.closePath();ctx.fill();
- ctx.fillStyle='#03060a';ctx.fillRect(-178,-17,355,9);
- // modernized 2112 headlamp cluster and rear vertical tail lamps
- ctx.fillStyle='#e7edf0';ctx.fillRect(170,-51,18,14);ctx.fillStyle='#fff4d5';ctx.fillRect(173,-48,11,8);ctx.fillStyle='#ff9f38';ctx.fillRect(165,-50,5,13);
- ctx.fillStyle='#121923';ctx.fillRect(178,-32,13,7);ctx.fillStyle='#9aa5b3';ctx.fillRect(181,-22,10,6);
- ctx.fillStyle='#c51d35';ctx.fillRect(-189,-59,10,29);ctx.fillStyle='#f15c48';ctx.fillRect(-187,-57,6,12);ctx.fillStyle='#f1d7ad';ctx.fillRect(-187,-43,6,8);
+ if(glass>1){ctx.save();ctx.globalAlpha=.96;ctx.fillStyle='#12263b';ctx.beginPath();ctx.moveTo(-37,-62);ctx.lineTo(-37,-62-glass);ctx.lineTo(115,-62-glass);ctx.lineTo(115,-62);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(183,218,240,.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-32,-62-glass+3);ctx.lineTo(111,-62-glass+3);ctx.stroke();ctx.restore()}
+ // Pillars, hatch edge, two doors, handles and side protection moulding.
+ ctx.strokeStyle='#343d49';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(-45,-79);ctx.lineTo(-45,-13);ctx.moveTo(78,-79);ctx.lineTo(78,-13);ctx.moveTo(-128,-80);ctx.lineTo(-128,-15);ctx.stroke();
+ ctx.strokeStyle='#1c2530';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-45,-62);ctx.lineTo(-45,-14);ctx.moveTo(80,-62);ctx.lineTo(80,-14);ctx.moveTo(-178,-39);ctx.lineTo(177,-39);ctx.stroke();
+ ctx.fillStyle='#aeb8c4';ctx.fillRect(-23,-55,18,3);ctx.fillRect(98,-55,18,3);
+ // Factory-style roof edge, compact rear spoiler, mirror and side skirt.
+ ctx.fillStyle='#030509';ctx.beginPath();ctx.moveTo(-157,-129);ctx.lineTo(-70,-130);ctx.lineTo(-67,-125);ctx.lineTo(-158,-124);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#141b25';ctx.beginPath();ctx.moveTo(-136,-79);ctx.lineTo(-124,-87);ctx.lineTo(-109,-82);ctx.lineTo(-114,-75);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#020408';ctx.fillRect(-179,-17,354,8);
+ // Correctly shaped front lamp cluster, grille, bumper and rear lamp.
+ ctx.fillStyle='#dce5e8';ctx.beginPath();ctx.moveTo(169,-56);ctx.lineTo(188,-53);ctx.lineTo(191,-37);ctx.lineTo(172,-35);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#fff1cf';ctx.fillRect(174,-51,12,8);ctx.fillStyle='#e89b42';ctx.fillRect(166,-51,5,13);
+ ctx.fillStyle='#151b24';ctx.fillRect(178,-30,14,7);ctx.fillStyle='#8c98a5';ctx.fillRect(175,-20,18,7);
+ ctx.fillStyle='#a71932';ctx.fillRect(-190,-60,10,29);ctx.fillStyle='#f15d50';ctx.fillRect(-188,-57,6,10);ctx.fillStyle='#e9d8bd';ctx.fillRect(-188,-44,6,7);
+ // Five-spoke alloy wheels: centers are also used as the smoke emitter anchors.
  alloyWheel(-120,-8,29,'sport');alloyWheel(126,-8,29,'sport');
- ctx.strokeStyle='rgba(190,205,222,.35)';ctx.lineWidth=1.7;ctx.beginPath();ctx.moveTo(-157,-67);ctx.lineTo(-126,-71);ctx.lineTo(-99,-106);ctx.moveTo(-24,-126);ctx.lineTo(44,-126);ctx.lineTo(80,-110);ctx.stroke();
- // headlights
- ctx.save();ctx.globalAlpha=.16;ctx.fillStyle='#ffe7b0';ctx.beginPath();ctx.moveTo(188,-47);ctx.lineTo(365,-4);ctx.lineTo(365,57);ctx.lineTo(188,-25);ctx.closePath();ctx.fill();ctx.restore();
+ // Long, restrained reflections emphasize the 2112 shoulder and sloping hatch.
+ ctx.strokeStyle='rgba(190,205,222,.3)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-157,-68);ctx.lineTo(-130,-72);ctx.lineTo(-99,-108);ctx.moveTo(-23,-128);ctx.lineTo(35,-128);ctx.lineTo(82,-110);ctx.moveTo(112,-78);ctx.lineTo(162,-68);ctx.stroke();
+ // Headlight spill, kept low and subtle.
+ ctx.save();ctx.globalAlpha=.13;ctx.fillStyle='#ffe8b5';ctx.beginPath();ctx.moveTo(189,-48);ctx.lineTo(390,-6);ctx.lineTo(390,38);ctx.lineTo(188,-26);ctx.closePath();ctx.fill();ctx.restore();
  ctx.restore();
 }
 function policeCar(){if(S.police<=0)return;car(S.policeX,560,'#d7dce0',.72,false);ctx.fillStyle='#172b49';ctx.fillRect(S.policeX-95,510,190,22);ctx.fillStyle='#d31d2b';ctx.fillRect(S.policeX-20,482,20,9);ctx.fillStyle='#267bff';ctx.fillRect(S.policeX,482,20,9);ctx.globalAlpha=.5+Math.sin(S.phase*12)*.4;ctx.fillStyle='#ff2222';ctx.fillRect(S.policeX-20,478,20,6);ctx.fillStyle='#268bff';ctx.fillRect(S.policeX,478,20,6);ctx.globalAlpha=1}
@@ -233,15 +259,15 @@ function interior(){ctx.fillStyle='#090c12';ctx.fillRect(0,0,W,H);let grad=ctx.c
  rounded(540,30,200,45,7,'#090c11');ctx.fillStyle='#1d282e';ctx.fillRect(630,75,5,45);ctx.save();ctx.translate(633,124);ctx.rotate(Math.sin(S.phase*4)*.08);ctx.fillStyle='#2f8d51';ctx.beginPath();ctx.moveTo(0,-22);ctx.lineTo(-15,8);ctx.lineTo(15,8);ctx.fill();ctx.beginPath();ctx.moveTo(0,-7);ctx.lineTo(-18,24);ctx.lineTo(18,24);ctx.fill();ctx.restore();
  text('2112',640,705,13,'#9aa4ad','center')}
 function particles(dt){for(let i=S.smoke.length-1;i>=0;i--){let p=S.smoke[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;p.r+=dt*8;if(p.life<=0)S.smoke.splice(i,1)}for(let i=S.sparks.length-1;i>=0;i--){let p=S.sparks[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;p.vy+=60*dt;if(p.life<=0)S.sparks.splice(i,1)}}
-function puff(x,y,n=2){for(let i=0;i<n&&S.smoke.length<100;i++)S.smoke.push({x,y,vx:-25-Math.random()*30,vy:-10-Math.random()*30,life:.8+Math.random()*.7,r:5+Math.random()*8})}
-function drawParticles(){for(const p of S.smoke){ctx.globalAlpha=clamp(p.life,0,1)*.35;ctx.fillStyle='#aeb5bc';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;for(const p of S.sparks){ctx.globalAlpha=clamp(p.life*3,0,1);ctx.fillStyle='#ffb44d';ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1}
+function puff(x,y,n=2,type='exhaust'){for(let i=0;i<n&&S.smoke.length<140;i++){const tire=type==='tire';S.smoke.push({x:x+(Math.random()-.5)*(tire?16:7),y:y+(Math.random()-.5)*(tire?5:4),vx:(tire?-34:-24)-Math.random()*(tire?34:20),vy:-12-Math.random()*(tire?32:22),life:(tire?.65:1.05)+Math.random()*(tire?.35:.55),r:(tire?5:3)+Math.random()*(tire?8:5),type})}}
+function drawParticles(){for(const p of S.smoke){ctx.globalAlpha=clamp(p.life,0,1)*(p.type==='tire'?.24:.19);ctx.fillStyle=p.type==='tire'?'#777d85':'#aeb5bc';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;for(const p of S.sparks){ctx.globalAlpha=clamp(p.life*3,0,1);ctx.fillStyle='#ffb44d';ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1}
 function bubble(t,x,y){ctx.font='bold 15px Arial';let w=ctx.measureText(t).width+26;rounded(x-w/2,y-31,w,28,8,'#f3edda');ctx.fillStyle='#18202a';ctx.textAlign='center';ctx.fillText(t,x,y-12);ctx.textAlign='left'}
-function draw(){ctx.clearRect(0,0,W,H);sky();club();road();crowd();lada2109();lada2112();drawParticles();
+function draw(){ctx.clearRect(0,0,W,H);sky();club();road();crowd();drawParticles();lada2109();lada2112();
 if(S.toastTime>0)bubble(S.toast,640,165)
  if(S.mode==='race'&&S.race){rounded(20,80,330,92,8,'#07101dcc');text('402 М • '+Math.floor(S.dist)+' м',38,110,20,'#b7ff5a');text('СКОРОСТЬ '+Math.round(S.speed)+' км/ч',38,140,17);text('ПЕРЕДАЧА '+S.gear,38,164,15)}
 }
 function tick(t){let dt=Math.min(.04,(t-last)/1000||.016);last=t;S.phase+=dt;S.toastTime=Math.max(0,S.toastTime-dt);S.rpm=clamp(S.rpm+((S.gas?12000:850)-S.rpm)*Math.min(1,dt*(S.gas?2.5:3.5)),850,12000);if(!S.gas&&S.rpm>2200&&S.exhaust&&S.phase-S.lastPop>1.5){S.lastPop=S.phase;for(let i=0;i<5;i++)S.sparks.push({x:260,y:567,vx:-70-Math.random()*100,vy:-Math.random()*80,life:.4}) ;tone(95,.08,'sawtooth',.16)}
- S.shake=(S.gas?.8:0)+(S.sub?Math.min(.9,S.bass/25):0);if(Math.random()<dt*4)puff(265,565,1);if(S.gas&&S.mode==='club'&&Math.random()<dt*18){puff(335,565,3)}
+ S.shake=(S.gas?.8:0)+(S.sub?Math.min(.9,S.bass/25):0);if(S.started&&Math.random()<dt*3)puff(428,548,1,'exhaust');if(S.gas&&S.mode==='club'&&Math.random()<dt*17){puff(566,574,3,'tire')}
  if(S.police>0){S.policeX=Math.max(930,S.policeX-100*dt);if(S.policeX<=940){S.police=2}}
  if(S.drive>0){S.drive-=dt;S.speed=clamp(S.speed+35*dt,0,130);if(S.drive<=0){S.money+=180;S.speed=0;S.mode='club';S.camera='side';say('Поездка завершена: +180 ₽');updateUI()}}
  if(S.mode==='race'&&S.race){if(S.race.count>0){S.race.count-=dt;if(S.race.count<=0)S.race.go=true}else if(S.race.go&&!S.race.done){let accel=(22+S.engine*5)*(S.gas?1:.14);S.speed=clamp(S.speed+accel*dt,0,210);S.dist+=S.speed/3.6*dt;S.race.opp+=(.7+Math.random()*.15)*dt*55;if(S.dist>=402||S.race.opp>=402){S.race.done=true;let win=S.dist>=402&&S.dist>=S.race.opp;S.race.result=win?'ПОБЕДА! +250 ₽':'ФИНИШ. Попробуй ещё раз.';if(win)S.money+=250;say(S.race.result);S.speed=0;updateUI()}}}
