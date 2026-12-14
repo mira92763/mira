@@ -65,6 +65,17 @@ input[type=range]{width:100%;accent-color:var(--lime)}input[type=file]{display:n
 (()=>{
 'use strict';
 const canvas=document.getElementById('game'),ctx=canvas.getContext('2d');
+// Совместимость с Safari и браузерами без CanvasRenderingContext2D.roundRect.
+if(ctx&&!ctx.roundRect){
+ ctx.roundRect=function(x,y,w,h,r){
+  const rr=Math.max(0,Math.min(Number(r)||0,Math.abs(w)/2,Math.abs(h)/2));
+  this.beginPath();this.moveTo(x+rr,y);this.lineTo(x+w-rr,y);
+  this.quadraticCurveTo(x+w,y,x+w,y+rr);this.lineTo(x+w,y+h-rr);
+  this.quadraticCurveTo(x+w,y+h,x+w-rr,y+h);this.lineTo(x+rr,y+h);
+  this.quadraticCurveTo(x,y+h,x,y+h-rr);this.lineTo(x,y+rr);
+  this.quadraticCurveTo(x,y,x+rr,y);this.closePath();return this;
+ };
+}
 const $=id=>document.getElementById(id);
 const W=1280,H=720;
 const saveKey='night_dk_vaz_save_v1';
@@ -243,8 +254,8 @@ function lada2112(){
  alloyWheel(rear,wheelY,29,'sport');alloyWheel(front,wheelY,29,'sport');
  ctx.strokeStyle='rgba(213,225,239,.42)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-158,-78);ctx.lineTo(-135,-84);ctx.lineTo(-112,-121);ctx.moveTo(-44,-139);ctx.lineTo(31,-138);ctx.lineTo(81,-119);ctx.moveTo(116,-87);ctx.lineTo(171,-76);ctx.stroke();
  // Выхлопная труба на заднем торце, под бампером.
- ctx.fillStyle='#8d99a5';ctx.beginPath();ctx.roundRect(-207,-19,15,5,2);ctx.fill();
- ctx.fillStyle='#242d37';ctx.beginPath();ctx.roundRect(-210,-20,5,7,2);ctx.fill();
+ ctx.fillStyle='#8d99a5';ctx.fillRect(-207,-19,15,5);
+ ctx.fillStyle='#242d37';ctx.fillRect(-210,-20,5,7);
  ctx.restore();
 }
 function policeCar(){if(S.police<=0)return;car(S.policeX,560,'#d7dce0',.72,false);ctx.fillStyle='#172b49';ctx.fillRect(S.policeX-95,510,190,22);ctx.fillStyle='#d31d2b';ctx.fillRect(S.policeX-20,482,20,9);ctx.fillStyle='#267bff';ctx.fillRect(S.policeX,482,20,9);ctx.globalAlpha=.5+Math.sin(S.phase*12)*.4;ctx.fillStyle='#ff2222';ctx.fillRect(S.policeX-20,478,20,6);ctx.fillStyle='#268bff';ctx.fillRect(S.policeX,478,20,6);ctx.globalAlpha=1}
