@@ -45,22 +45,19 @@ input[type=range]{width:100%;accent-color:var(--lime)}input[type=file]{display:n
   <div id="overlay"><div class="box"><h1>ЗАПУСК ДВИГАТЕЛЯ</h1><div class="sub">Нажми, чтобы начать.</div><button id="startBtn">Завести двигатель и начать</button><p class="small">Пробел — газ / бернаут · Shift — передача · Esc — вернуться к клубу</p></div></div>
  </div>
  <div id="panels">
-  <section class="panel"><h3>PIONEER • MP3</h3>
-   <div class="controls"><label class="filebtn" for="audioFile">Загрузить MP3</label><input id="audioFile" type="file" accept=".mp3,audio/mpeg"><button id="beatBtn">Демо-бит 132 BPM</button><button id="playBtn">Пауза</button></div>
+  <section class="panel"><h3>МАГНИТОЛА • ЗВУК В САЛОНЕ</h3>
+   <div class="controls"><label class="filebtn" for="audioFile">Вставить трек в магнитолу</label><input id="audioFile" type="file" accept=".mp3,audio/mpeg"><button id="beatBtn">Включить клубный микс</button><button id="playBtn">Пауза</button></div>
    <audio id="player" loop></audio>
+   <div class="small">Звук проходит через фильтры автомобильных динамиков: закрытые стёкла приглушают верхние частоты, открытые возвращают более открытое звучание. Двигатель слышен поверх музыки.</div>
    <div class="row"><label for="volume">Громкость</label><span id="volVal">75%</span></div><input id="volume" type="range" min="0" max="100" value="75">
    <div class="row"><label for="bass">Сабвуфер · низкий бас 36 Hz</label><span id="bassVal">+12 dB · 36 Hz</span></div><input id="bass" type="range" min="0" max="24" value="12">
    
   </section>
   <section class="panel"><h3>УПРАВЛЕНИЕ</h3>
    <div class="row"><label for="window">Стёкла · опущены ↔ подняты</label><span id="windowVal">30%</span></div><input id="window" type="range" min="0" max="100" value="30">
-   <div class="controls"><button id="gasBtn">ГАЗ / БЕРНАУТ</button><button id="gearBtn">ПЕРЕДАЧА +</button></div>
+   <div class="controls"><button id="gasBtn">ГАЗ / БЕРНАУТ</button></div>
    <div class="small">Ползунок поднимает и опускает боковые стёкла обеих машин. При поднятых стёклах музыка снаружи звучит глуше, при опущенных — ярче и громче по верхним частотам. На телефоне удерживай газ.</div>
    <div id="status">Двигатель ждёт запуска.</div>
-  </section>
-  <section class="panel"><h3>ГАРАЖ И СОБЫТИЯ</h3>
-   <div class="row"><span>Двигатель</span><b id="engineLvl">0 ур.</b></div><div class="row"><span>Выхлоп 4-2-1</span><b id="exhaustLvl">Нет</b></div><div class="row"><span>Сабвуфер</span><b id="subLvl">Нет</b></div>
-   <p class="small">Пока доступны клуб, гараж и заезды на 402 метра.</p>
   </section>
  </div>
 </main>
@@ -88,10 +85,10 @@ function initAudio(){
  updateAudio();
  if(audio.state==='suspended')audio.resume();
 }
-function updateAudio(){if(!audio)return;master.gain.setTargetAtTime(S.volume,audio.currentTime,.08);bassFilter.gain.setTargetAtTime(S.bass,audio.currentTime,.08);lowpass.frequency.setTargetAtTime(13200-S.window*8200,audio.currentTime,.12);}
-function engineSound(){if(!audio)return;const t=audio.currentTime;engineOsc.frequency.setTargetAtTime(24+Math.min(S.rpm,12000)/220+(S.exhaust?-4:0),t,.12);engineGain.gain.setTargetAtTime(.025+Math.min(S.rpm,12000)/36000,t,.12);}
+function updateAudio(){if(!audio)return;master.gain.setTargetAtTime(S.volume,audio.currentTime,.08);bassFilter.gain.setTargetAtTime(S.bass,audio.currentTime,.08);lowpass.frequency.setTargetAtTime(5200+S.window*7600,audio.currentTime,.16);}
+function engineSound(){if(!audio)return;const t=audio.currentTime;const rpm=Math.min(S.rpm,12000);engineOsc.frequency.setTargetAtTime(28+rpm/190+(S.exhaust?-5:0),t,.09);engineGain.gain.setTargetAtTime(.035+rpm/30000,t,.1);}
 function tone(freq,dur,type='sine',vol=.15,when=0){if(!audio)return;const o=audio.createOscillator(),g=audio.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,audio.currentTime+when);g.gain.exponentialRampToValueAtTime(vol,audio.currentTime+when+.01);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+when+dur);o.connect(g);g.connect(music);o.start(audio.currentTime+when);o.stop(audio.currentTime+when+dur+.03);}
-function startBeat(){initAudio();if(!audio)return;stopBeat();beatStep=0;beatTimer=setInterval(()=>{const s=beatStep++%8;tone(s%2===0?55:82,.13,'sine',.34);if(s%2===0)tone(1200,.035,'square',.025,.01);if(s===2||s===6)tone(180,.07,'triangle',.1,.04);},60000/132/2);say('Демо-бит 132 BPM играет.');}
+function startBeat(){initAudio();if(!audio)return;stopBeat();beatStep=0;beatTimer=setInterval(()=>{const s=beatStep++%8;tone(s%2===0?48:72,.16,'sine',.27);if(s%2===0)tone(1050,.03,'square',.018,.012);if(s===2||s===6)tone(145,.08,'triangle',.075,.045);},60000/132/2);say('Клубный микс играет через автомобильную акустику.');}
 function stopBeat(){if(beatTimer){clearInterval(beatTimer);beatTimer=null}}
 function stopPolice(){if(policeOsc){try{policeOsc.stop()}catch(e){}policeOsc=null;policeGain=null}}
 function siren(on){if(!audio)return;if(!on){stopPolice();return}if(policeOsc)return;policeOsc=audio.createOscillator();policeGain=audio.createGain();policeOsc.type='sawtooth';policeOsc.frequency.value=650;policeGain.gain.value=.045;policeOsc.connect(policeGain);policeGain.connect(master);policeOsc.start();let up=true;const id=setInterval(()=>{if(!policeOsc){clearInterval(id);return}policeOsc.frequency.setTargetAtTime(up?950:560,audio.currentTime,.12);up=!up},420);}
@@ -144,7 +141,7 @@ function person(x,y,k){
  ctx.strokeStyle='#10141d';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(-7,-8);ctx.lineTo(-10,16);ctx.moveTo(7,-8);ctx.lineTo(10,16);ctx.stroke();
  ctx.strokeStyle='#b9a17c';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-12,-39);ctx.lineTo(-19,-20);ctx.moveTo(12,-39);ctx.lineTo(19,-20);ctx.stroke();ctx.restore();
 }
-function crowd(){for(let i=0;i<11;i++){const x=225+i*43;person(x,430,i)}}
+function crowd(){/* Толпа временно отключена по запросу. */}
 function alloyWheel(x,y,r,style='sport'){
  ctx.fillStyle='#05070a';ctx.beginPath();ctx.arc(x,y,r+3,0,Math.PI*2);ctx.fill();
  ctx.fillStyle='#171d25';ctx.beginPath();ctx.arc(x,y,r*.88,0,Math.PI*2);ctx.fill();
@@ -201,52 +198,59 @@ function lada2109(){
  ctx.restore();
 }
 function lada2112(){
- ctx.save();ctx.translate(800,590);ctx.scale(1.95,1.95);
- // VAZ-2112: long five-door hatchback, sloping rear hatch and rounded front.
- ctx.fillStyle='rgba(0,0,0,.72)';ctx.beginPath();ctx.ellipse(0,1,196,15,0,0,Math.PI*2);ctx.fill();
- const body=ctx.createLinearGradient(0,-126,0,-7);
- body.addColorStop(0,'#343b45');body.addColorStop(.16,'#202630');body.addColorStop(.48,'#0b1017');body.addColorStop(.82,'#05080d');body.addColorStop(1,'#010204');
+ ctx.save();ctx.translate(790,590);ctx.scale(1.88,1.88);
+ const wheelY=-9,rear=-125,front=130;
+ ctx.fillStyle='rgba(0,0,0,.72)';ctx.beginPath();ctx.ellipse(-2,1,207,16,0,0,Math.PI*2);ctx.fill();
+ const body=ctx.createLinearGradient(0,-139,0,0);
+ body.addColorStop(0,'#4a515b');body.addColorStop(.12,'#252c36');body.addColorStop(.34,'#111720');body.addColorStop(.68,'#080c12');body.addColorStop(.9,'#171e28');body.addColorStop(1,'#030508');
  ctx.fillStyle=body;ctx.beginPath();
- ctx.moveTo(-190,-20);ctx.lineTo(-190,-56);ctx.quadraticCurveTo(-185,-71,-164,-74);
- ctx.lineTo(-137,-77);ctx.quadraticCurveTo(-119,-101,-99,-116);
- ctx.quadraticCurveTo(-85,-127,-62,-127);ctx.lineTo(34,-127);
- ctx.quadraticCurveTo(62,-125,83,-109);ctx.lineTo(125,-78);
- ctx.quadraticCurveTo(148,-72,174,-68);ctx.quadraticCurveTo(190,-61,192,-42);
- ctx.lineTo(190,-20);ctx.quadraticCurveTo(185,-9,171,-9);ctx.lineTo(-174,-9);
- ctx.quadraticCurveTo(-188,-10,-190,-20);ctx.closePath();ctx.fill();
- ctx.strokeStyle='#566170';ctx.lineWidth=2.5;ctx.stroke();
- // Rear quarter glass and two side windows with dark factory tint.
- ctx.fillStyle='#020811';ctx.beginPath();ctx.moveTo(-130,-78);ctx.lineTo(-99,-114);ctx.quadraticCurveTo(-87,-122,-68,-122);ctx.lineTo(-48,-122);ctx.lineTo(-48,-82);ctx.closePath();ctx.fill();
- ctx.beginPath();ctx.moveTo(-42,-122);ctx.lineTo(27,-122);ctx.quadraticCurveTo(53,-120,73,-104);ctx.lineTo(104,-81);ctx.lineTo(-42,-81);ctx.closePath();ctx.fill();
- ctx.strokeStyle='#566171';ctx.lineWidth=2.6;ctx.beginPath();ctx.moveTo(-45,-124);ctx.lineTo(-45,-78);ctx.moveTo(76,-106);ctx.lineTo(91,-80);ctx.stroke();
- // Window glass rises from the belt line according to the cabin slider.
- const glass=48*S.window;
- if(glass>1){ctx.save();ctx.globalAlpha=.96;ctx.fillStyle='#12263b';ctx.beginPath();ctx.moveTo(-37,-62);ctx.lineTo(-37,-62-glass);ctx.lineTo(115,-62-glass);ctx.lineTo(115,-62);ctx.closePath();ctx.fill();ctx.strokeStyle='rgba(183,218,240,.7)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-32,-62-glass+3);ctx.lineTo(111,-62-glass+3);ctx.stroke();ctx.restore()}
- // Pillars, hatch edge, two doors, handles and side protection moulding.
- ctx.strokeStyle='#343d49';ctx.lineWidth=2.2;ctx.beginPath();ctx.moveTo(-45,-79);ctx.lineTo(-45,-13);ctx.moveTo(78,-79);ctx.lineTo(78,-13);ctx.moveTo(-128,-80);ctx.lineTo(-128,-15);ctx.stroke();
- ctx.strokeStyle='#1c2530';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-45,-62);ctx.lineTo(-45,-14);ctx.moveTo(80,-62);ctx.lineTo(80,-14);ctx.moveTo(-178,-39);ctx.lineTo(177,-39);ctx.stroke();
- ctx.fillStyle='#aeb8c4';ctx.fillRect(-23,-55,18,3);ctx.fillRect(98,-55,18,3);
- // Factory-style roof edge, compact rear spoiler, mirror and side skirt.
- ctx.fillStyle='#030509';ctx.beginPath();ctx.moveTo(-157,-129);ctx.lineTo(-70,-130);ctx.lineTo(-67,-125);ctx.lineTo(-158,-124);ctx.closePath();ctx.fill();
- ctx.fillStyle='#141b25';ctx.beginPath();ctx.moveTo(-136,-79);ctx.lineTo(-124,-87);ctx.lineTo(-109,-82);ctx.lineTo(-114,-75);ctx.closePath();ctx.fill();
- ctx.fillStyle='#020408';ctx.fillRect(-179,-17,354,8);
- // Correctly shaped front lamp cluster, grille, bumper and rear lamp.
- ctx.fillStyle='#dce5e8';ctx.beginPath();ctx.moveTo(169,-56);ctx.lineTo(188,-53);ctx.lineTo(191,-37);ctx.lineTo(172,-35);ctx.closePath();ctx.fill();
- ctx.fillStyle='#fff1cf';ctx.fillRect(174,-51,12,8);ctx.fillStyle='#e89b42';ctx.fillRect(166,-51,5,13);
- ctx.fillStyle='#151b24';ctx.fillRect(178,-30,14,7);ctx.fillStyle='#8c98a5';ctx.fillRect(175,-20,18,7);
- ctx.fillStyle='#a71932';ctx.fillRect(-190,-60,10,29);ctx.fillStyle='#f15d50';ctx.fillRect(-188,-57,6,10);ctx.fillStyle='#e9d8bd';ctx.fillRect(-188,-44,6,7);
- // Five-spoke alloy wheels: centers are also used as the smoke emitter anchors.
- alloyWheel(-120,-8,29,'sport');alloyWheel(126,-8,29,'sport');
- // Long, restrained reflections emphasize the 2112 shoulder and sloping hatch.
- ctx.strokeStyle='rgba(190,205,222,.3)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-157,-68);ctx.lineTo(-130,-72);ctx.lineTo(-99,-108);ctx.moveTo(-23,-128);ctx.lineTo(35,-128);ctx.lineTo(82,-110);ctx.moveTo(112,-78);ctx.lineTo(162,-68);ctx.stroke();
- // Headlight spill, kept low and subtle.
- ctx.save();ctx.globalAlpha=.13;ctx.fillStyle='#ffe8b5';ctx.beginPath();ctx.moveTo(189,-48);ctx.lineTo(390,-6);ctx.lineTo(390,38);ctx.lineTo(188,-26);ctx.closePath();ctx.fill();ctx.restore();
+ ctx.moveTo(-202,-27);ctx.lineTo(-200,-63);ctx.quadraticCurveTo(-198,-77,-181,-81);
+ ctx.lineTo(-153,-83);ctx.lineTo(-137,-105);ctx.quadraticCurveTo(-119,-130,-91,-137);
+ ctx.quadraticCurveTo(-72,-141,-45,-140);ctx.lineTo(33,-139);
+ ctx.quadraticCurveTo(62,-138,84,-120);ctx.lineTo(126,-88);
+ ctx.quadraticCurveTo(147,-82,179,-77);ctx.quadraticCurveTo(198,-71,202,-53);
+ ctx.lineTo(202,-28);ctx.quadraticCurveTo(200,-14,187,-12);
+ ctx.lineTo(166,-12);ctx.arc(front,wheelY,37,0,Math.PI,true);
+ ctx.lineTo(-88,-12);ctx.arc(rear,wheelY,37,0,Math.PI,true);
+ ctx.lineTo(-187,-12);ctx.quadraticCurveTo(-201,-14,-202,-27);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#66717f';ctx.lineWidth=2.2;ctx.stroke();
+ ctx.fillStyle='#080c12';ctx.beginPath();ctx.moveTo(-198,-27);ctx.lineTo(-202,-20);ctx.lineTo(-196,-13);ctx.lineTo(196,-13);ctx.lineTo(203,-22);ctx.lineTo(199,-29);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#202a36';ctx.fillRect(-172,-35,335,3);
+ ctx.strokeStyle='rgba(194,207,221,.35)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-164,-47);ctx.lineTo(174,-47);ctx.stroke();
+ // Стёкла — отдельные проёмы, точно ограниченные крышей, стойками и поясом кузова.
+ ctx.fillStyle='#050b14';ctx.beginPath();ctx.moveTo(-143,-86);ctx.lineTo(-119,-124);ctx.quadraticCurveTo(-105,-134,-85,-134);ctx.lineTo(-56,-134);ctx.lineTo(-56,-87);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(-50,-134);ctx.lineTo(29,-133);ctx.quadraticCurveTo(56,-132,77,-115);ctx.lineTo(111,-88);ctx.lineTo(-50,-88);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#7d8998';ctx.lineWidth=2.4;ctx.beginPath();ctx.moveTo(-53,-137);ctx.lineTo(-53,-82);ctx.moveTo(80,-117);ctx.lineTo(96,-85);ctx.moveTo(-143,-86);ctx.lineTo(-119,-124);ctx.stroke();
+ // Подвижное боковое стекло перемещается внутри собственного оконного проёма.
+ const glassTop=-88-43*S.window;
+ ctx.save();ctx.beginPath();ctx.moveTo(-49,-87);ctx.lineTo(-49,-132);ctx.lineTo(30,-131);ctx.quadraticCurveTo(55,-130,75,-114);ctx.lineTo(108,-88);ctx.closePath();ctx.clip();
+ ctx.fillStyle='rgba(24,49,70,.94)';ctx.fillRect(-50,glassTop,165,90);
+ ctx.strokeStyle='rgba(191,220,239,.58)';ctx.lineWidth=1.4;ctx.beginPath();ctx.moveTo(-46,glassTop+3);ctx.lineTo(109,glassTop+3);ctx.stroke();ctx.restore();
+ ctx.strokeStyle='#303b49';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-53,-137);ctx.lineTo(-53,-17);ctx.moveTo(80,-117);ctx.lineTo(80,-16);ctx.moveTo(-144,-87);ctx.lineTo(-144,-19);ctx.stroke();
+ ctx.strokeStyle='rgba(3,6,10,.9)';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-53,-82);ctx.lineTo(-53,-16);ctx.moveTo(80,-82);ctx.lineTo(80,-16);ctx.moveTo(-180,-42);ctx.lineTo(181,-42);ctx.stroke();
+ ctx.fillStyle='#b8c2ce';ctx.fillRect(-29,-66,18,3);ctx.fillRect(103,-66,18,3);
+ ctx.fillStyle='#101722';ctx.beginPath();ctx.moveTo(-144,-91);ctx.lineTo(-132,-99);ctx.lineTo(-117,-94);ctx.lineTo(-122,-86);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#080c12';ctx.beginPath();ctx.moveTo(-151,-141);ctx.lineTo(-62,-142);ctx.lineTo(-60,-137);ctx.lineTo(-153,-136);ctx.closePath();ctx.fill();
+ ctx.strokeStyle='#8d98a5';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-83,-140);ctx.lineTo(-78,-151);ctx.stroke();
+ // Оптика, решётка радиатора, номерная площадка и бамперы.
+ ctx.fillStyle='#dce7ed';ctx.beginPath();ctx.moveTo(180,-65);ctx.quadraticCurveTo(197,-63,198,-49);ctx.lineTo(193,-38);ctx.lineTo(174,-40);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#fff1d2';ctx.fillRect(180,-59,11,8);ctx.fillStyle='#e49a43';ctx.fillRect(171,-57,6,13);
+ ctx.fillStyle='#111923';ctx.beginPath();ctx.moveTo(180,-32);ctx.lineTo(200,-30);ctx.lineTo(199,-23);ctx.lineTo(178,-24);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#9ca8b5';ctx.fillRect(185,-21,14,5);ctx.fillStyle='#e6e9ec';ctx.fillRect(183,-17,17,5);
+ ctx.fillStyle='#171d27';ctx.fillRect(-202,-70,13,39);ctx.fillStyle='#b91e37';ctx.fillRect(-200,-68,9,20);
+ ctx.fillStyle='#e6a14c';ctx.fillRect(-200,-46,9,7);ctx.fillStyle='#dce3e8';ctx.fillRect(-200,-37,9,5);
+ // Два одинаковых колёсных проёма и литые диски.
+ alloyWheel(rear,wheelY,29,'sport');alloyWheel(front,wheelY,29,'sport');
+ ctx.strokeStyle='rgba(213,225,239,.42)';ctx.lineWidth=1.6;ctx.beginPath();ctx.moveTo(-158,-78);ctx.lineTo(-135,-84);ctx.lineTo(-112,-121);ctx.moveTo(-44,-139);ctx.lineTo(31,-138);ctx.lineTo(81,-119);ctx.moveTo(116,-87);ctx.lineTo(171,-76);ctx.stroke();
+ // Выхлопная труба на заднем торце, под бампером.
+ ctx.fillStyle='#8d99a5';ctx.beginPath();ctx.roundRect(-207,-19,15,5,2);ctx.fill();
+ ctx.fillStyle='#242d37';ctx.beginPath();ctx.roundRect(-210,-20,5,7,2);ctx.fill();
  ctx.restore();
 }
 function policeCar(){if(S.police<=0)return;car(S.policeX,560,'#d7dce0',.72,false);ctx.fillStyle='#172b49';ctx.fillRect(S.policeX-95,510,190,22);ctx.fillStyle='#d31d2b';ctx.fillRect(S.policeX-20,482,20,9);ctx.fillStyle='#267bff';ctx.fillRect(S.policeX,482,20,9);ctx.globalAlpha=.5+Math.sin(S.phase*12)*.4;ctx.fillStyle='#ff2222';ctx.fillRect(S.policeX-20,478,20,6);ctx.fillStyle='#268bff';ctx.fillRect(S.policeX,478,20,6);ctx.globalAlpha=1}
 function interior(){ctx.fillStyle='#090c12';ctx.fillRect(0,0,W,H);let grad=ctx.createLinearGradient(0,350,0,720);grad.addColorStop(0,'#2d343b');grad.addColorStop(1,'#090b0f');ctx.fillStyle=grad;ctx.fillRect(0,330,W,390);
  // windshield view
- ctx.save();ctx.beginPath();ctx.moveTo(120,55);ctx.lineTo(1160,55);ctx.lineTo(1260,410);ctx.lineTo(20,410);ctx.closePath();ctx.clip();sky();club();road();lada2109();crowd();ctx.restore();
+ ctx.save();ctx.beginPath();ctx.moveTo(120,55);ctx.lineTo(1160,55);ctx.lineTo(1260,410);ctx.lineTo(20,410);ctx.closePath();ctx.clip();sky();club();road();ctx.restore();
  ctx.fillStyle='#111820';ctx.beginPath();ctx.moveTo(0,410);ctx.lineTo(1280,410);ctx.lineTo(1280,720);ctx.lineTo(0,720);ctx.fill();
  // dash
  ctx.fillStyle='#252b31';ctx.beginPath();ctx.moveTo(0,450);ctx.quadraticCurveTo(640,350,1280,450);ctx.lineTo(1280,720);ctx.lineTo(0,720);ctx.fill();
@@ -262,12 +266,12 @@ function particles(dt){for(let i=S.smoke.length-1;i>=0;i--){let p=S.smoke[i];p.x
 function puff(x,y,n=2,type='exhaust'){for(let i=0;i<n&&S.smoke.length<140;i++){const tire=type==='tire';S.smoke.push({x:x+(Math.random()-.5)*(tire?16:7),y:y+(Math.random()-.5)*(tire?5:4),vx:(tire?-34:-24)-Math.random()*(tire?34:20),vy:-12-Math.random()*(tire?32:22),life:(tire?.65:1.05)+Math.random()*(tire?.35:.55),r:(tire?5:3)+Math.random()*(tire?8:5),type})}}
 function drawParticles(){for(const p of S.smoke){ctx.globalAlpha=clamp(p.life,0,1)*(p.type==='tire'?.24:.19);ctx.fillStyle=p.type==='tire'?'#777d85':'#aeb5bc';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;for(const p of S.sparks){ctx.globalAlpha=clamp(p.life*3,0,1);ctx.fillStyle='#ffb44d';ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1}
 function bubble(t,x,y){ctx.font='bold 15px Arial';let w=ctx.measureText(t).width+26;rounded(x-w/2,y-31,w,28,8,'#f3edda');ctx.fillStyle='#18202a';ctx.textAlign='center';ctx.fillText(t,x,y-12);ctx.textAlign='left'}
-function draw(){ctx.clearRect(0,0,W,H);sky();club();road();crowd();drawParticles();lada2109();lada2112();
+function draw(){ctx.clearRect(0,0,W,H);sky();club();road();drawParticles();lada2112();
 if(S.toastTime>0)bubble(S.toast,640,165)
  if(S.mode==='race'&&S.race){rounded(20,80,330,92,8,'#07101dcc');text('402 М • '+Math.floor(S.dist)+' м',38,110,20,'#b7ff5a');text('СКОРОСТЬ '+Math.round(S.speed)+' км/ч',38,140,17);text('ПЕРЕДАЧА '+S.gear,38,164,15)}
 }
 function tick(t){let dt=Math.min(.04,(t-last)/1000||.016);last=t;S.phase+=dt;S.toastTime=Math.max(0,S.toastTime-dt);S.rpm=clamp(S.rpm+((S.gas?12000:850)-S.rpm)*Math.min(1,dt*(S.gas?2.5:3.5)),850,12000);if(!S.gas&&S.rpm>2200&&S.exhaust&&S.phase-S.lastPop>1.5){S.lastPop=S.phase;for(let i=0;i<5;i++)S.sparks.push({x:260,y:567,vx:-70-Math.random()*100,vy:-Math.random()*80,life:.4}) ;tone(95,.08,'sawtooth',.16)}
- S.shake=(S.gas?.8:0)+(S.sub?Math.min(.9,S.bass/25):0);if(S.started&&Math.random()<dt*3)puff(428,548,1,'exhaust');if(S.gas&&S.mode==='club'&&Math.random()<dt*17){puff(566,574,3,'tire')}
+ S.shake=(S.gas?.8:0)+(S.sub?Math.min(.9,S.bass/25):0);if(S.started&&Math.random()<dt*3)puff(402,554,1,'exhaust');if(S.gas&&S.mode==='club'&&Math.random()<dt*17){puff(555,574,2,'tire');puff(1035,574,2,'tire')}
  if(S.police>0){S.policeX=Math.max(930,S.policeX-100*dt);if(S.policeX<=940){S.police=2}}
  if(S.drive>0){S.drive-=dt;S.speed=clamp(S.speed+35*dt,0,130);if(S.drive<=0){S.money+=180;S.speed=0;S.mode='club';S.camera='side';say('Поездка завершена: +180 ₽');updateUI()}}
  if(S.mode==='race'&&S.race){if(S.race.count>0){S.race.count-=dt;if(S.race.count<=0)S.race.go=true}else if(S.race.go&&!S.race.done){let accel=(22+S.engine*5)*(S.gas?1:.14);S.speed=clamp(S.speed+accel*dt,0,210);S.dist+=S.speed/3.6*dt;S.race.opp+=(.7+Math.random()*.15)*dt*55;if(S.dist>=402||S.race.opp>=402){S.race.done=true;let win=S.dist>=402&&S.dist>=S.race.opp;S.race.result=win?'ПОБЕДА! +250 ₽':'ФИНИШ. Попробуй ещё раз.';if(win)S.money+=250;say(S.race.result);S.speed=0;updateUI()}}}
@@ -283,7 +287,7 @@ function acceptGirl(){if(!S.girl){say('Пока никто не предлага
 function gear(){S.gear= S.gear%5+1;if(S.mode==='race')S.speed=clamp(S.speed+4,0,210);tone(180,.04,'square',.05)}
 $('startBtn').onclick=start;
 $('shopBtn').onclick=shop;$('raceBtn').onclick=race;$('saveBtn').onclick=save;$('resetBtn').onclick=()=>{if(confirm('Сбросить весь прогресс?')){localStorage.removeItem(saveKey);location.reload()}};
-$('gasBtn').onpointerdown=e=>{e.preventDefault();S.gas=true};['pointerup','pointerleave','pointercancel'].forEach(ev=>$('gasBtn').addEventListener(ev,()=>S.gas=false));$('gearBtn').onclick=gear;
+$('gasBtn').onpointerdown=e=>{e.preventDefault();S.gas=true};['pointerup','pointerleave','pointercancel'].forEach(ev=>$('gasBtn').addEventListener(ev,()=>S.gas=false));
 $('beatBtn').onclick=()=>beatTimer? (stopBeat(),say('Демо-бит остановлен.')):startBeat();$('playBtn').onclick=()=>{const p=$('player');if(!p.src){say('Сначала загрузи аудиофайл или включи демо-бит.');return}p.paused?p.play():p.pause()};
 $('audioFile').onchange=e=>{if(e.target.files[0])startPlayer(e.target.files[0])};
 $('volume').oninput=e=>{S.volume=+e.target.value/100;updateAudio();updateUI()};$('bass').oninput=e=>{S.bass=+e.target.value;updateAudio();updateUI()};$('window').oninput=e=>{S.window=+e.target.value/100;updateAudio();updateUI()};
