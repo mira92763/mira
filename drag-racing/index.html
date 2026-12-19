@@ -27,14 +27,28 @@ input[type=range]{width:100%;accent-color:var(--lime)}input[type=file]{display:n
 #status{min-height:22px;color:#ffd56a;margin-top:8px}
 .small{font-size:11px;color:#aab5c2}.controls{display:flex;flex-wrap:wrap;gap:7px}
 @media(max-width:600px){header{padding:8px}button,.filebtn{padding:8px;font-size:12px}main{padding:5px}.panel{padding:9px}}
-</style>
+
+.garage{margin-top:10px;padding:16px;background:linear-gradient(145deg,#172231,#0c121b);border-color:#435469}
+.garage.hidden{display:none}.garage-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.garage-head h3{margin-bottom:5px}.close-garage{white-space:nowrap}
+.car-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.car-card{display:flex;flex-direction:column;align-items:stretch;text-align:left;gap:5px;padding:10px;background:linear-gradient(160deg,#263444,#111923);border:1px solid #45566a;border-radius:12px;min-width:0;transition:transform .18s,border-color .18s,box-shadow .18s}
+.car-card.selected{border-color:var(--lime);box-shadow:0 0 0 1px #b7ff5a55,0 8px 22px #0007}
+.car-card b{font-size:14px;color:#f5f7fb}.car-card small{font-size:11px;color:#aab8c7;line-height:1.35}.car-card em{font-size:10px;color:var(--lime);font-style:normal;text-transform:uppercase;letter-spacing:1px}
+.car-art{height:82px;display:block;position:relative;overflow:hidden;border-radius:8px;background:radial-gradient(ellipse at 50% 80%,#52617155,transparent 65%),linear-gradient(#0b121d,#1a2634)}
+.car-art:before{content:"";position:absolute;left:9%;right:9%;bottom:22px;height:29px;border-radius:18px 22px 8px 8px;background:var(--paint);box-shadow:inset 0 5px 7px #ffffff55,inset 0 -7px 8px #0008,0 8px 8px #0009}
+.car-art:after{content:"";position:absolute;left:28%;width:43%;bottom:47px;height:23px;border:3px solid #7d8996;border-bottom:0;border-radius:22px 24px 0 0;background:linear-gradient(130deg,#a8d1e755,#101d2bcc 70%);box-shadow:inset 0 4px 8px #ffffff22}
+.art-2112{--paint:linear-gradient(#747e8a,#242c37 60%,#090d13)}.art-priora{--paint:linear-gradient(#f5f5ee,#aeb8c2 60%,#596574)}.art-nine{--paint:linear-gradient(#b64a61,#702036 60%,#2d0b18)}.art-seven{--paint:linear-gradient(#4b86c7,#164477 60%,#081d37)}
+.car-card:active{transform:scale(.985)}.garage-foot{margin-top:12px;color:#8998a9;font-size:11px}
+@media(max-width:720px){.car-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.car-art{height:72px}}
+@media(max-width:380px){.garage-head{align-items:flex-start}.car-card{padding:8px}.car-card b{font-size:12px}}
+\n</style>
 </head>
 <body>
 <header>
  <div class="brand">НОЧНОЙ ДК • 2004</div>
  <div class="money" id="money">₽ 500</div>
  <div class="controls">
-  <button id="shopBtn">Тюнинг</button><button id="raceBtn">Драг 402 м</button>
+  <button id="carsBtn">Автопарк</button><button id="shopBtn">Тюнинг</button><button id="raceBtn">Драг 402 м</button>
   <button id="saveBtn">Сохранить</button><button id="resetBtn">Сброс</button>
  </div>
 </header>
@@ -42,7 +56,7 @@ input[type=range]{width:100%;accent-color:var(--lime)}input[type=file]{display:n
  <div id="stage">
   <canvas id="game" width="1280" height="720"></canvas>
   <div id="hud"><span class="pill" id="modeHud">НОЧНОЙ ДК</span><span class="pill" id="telemetry">850 об/мин · 0 км/ч</span></div>
-  <div id="overlay"><div class="box"><h1>ЗАПУСК ДВИГАТЕЛЯ</h1><div class="sub">Нажми, чтобы начать.</div><button id="startBtn">Завести двигатель и начать</button><p class="small">Пробел — газ / бернаут · Shift — передача · Esc — вернуться к клубу</p></div></div>
+  <div id="overlay"><div class="box"><h1>ЗАПУСК ДВИГАТЕЛЯ</h1><div class="sub">Нажми, чтобы начать.</div><button id="startBtn">Завести двигатель и начать</button><p class="small">Текущий автомобиль: <b id="selectedCarName">ВАЗ 2112</b></p><button id="openGarageStart" class="secondary">Выбрать машину</button><p class="small">Пробел — газ / бернаут · Shift — передача · Esc — вернуться к клубу</p></div></div>
  </div>
  <div id="panels">
   <section class="panel"><h3>МАГНИТОЛА • ЗВУК В САЛОНЕ</h3>
@@ -79,13 +93,13 @@ if(ctx&&!ctx.roundRect){
 const $=id=>document.getElementById(id);
 const W=1280,H=720;
 const saveKey='night_dk_vaz_save_v1';
-const S={started:false,camera:'side',money:500,engine:0,exhaust:false,sub:false,window:.3,volume:.75,bass:12,rpm:850,gas:false,beat:0,phase:0,shake:0,smoke:[],sparks:[],crowd:[],speech:[],police:0,policeX:1450,girl:0,drive:0,mode:'club',race:null,gear:1,speed:0,dist:0,lastPop:0,toast:'',toastTime:0};
+const S={started:false,car:'2112',camera:'side',money:500,engine:0,exhaust:false,sub:false,window:.3,volume:.75,bass:12,rpm:850,gas:false,beat:0,phase:0,shake:0,smoke:[],sparks:[],crowd:[],speech:[],police:0,policeX:1450,girl:0,drive:0,mode:'club',race:null,gear:1,speed:0,dist:0,lastPop:0,toast:'',toastTime:0};
 let audio=null,master=null,music=null,lowpass=null,bassFilter=null,comp=null,engineOsc=null,engineGain=null,beatTimer=null,beatStep=0,policeOsc=null,policeGain=null,raf=0,last=0;
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-function load(){try{const d=JSON.parse(localStorage.getItem(saveKey)||'{}');Object.assign(S,{money:Number.isFinite(d.money)?d.money:500,engine:d.engine||0,exhaust:!!d.exhaust,sub:!!d.sub,window:clamp(d.window??.3,0,1),volume:clamp(d.volume??.75,0,1),bass:clamp(d.bass??12,0,24)});}catch(e){}}
-function save(){localStorage.setItem(saveKey,JSON.stringify({money:S.money,engine:S.engine,exhaust:S.exhaust,sub:S.sub,window:S.window,volume:S.volume,bass:S.bass}));say('Прогресс сохранён.');}
+const carNames={2112:'ВАЗ 2112',priora:'LADA Priora',nine:'ВАЗ 2109',seven:'ВАЗ 2107'};\nfunction load(){try{const d=JSON.parse(localStorage.getItem(saveKey)||'{}');Object.assign(S,{car:carNames[d.car]?d.car:'2112',money:Number.isFinite(d.money)?d.money:500,engine:d.engine||0,exhaust:!!d.exhaust,sub:!!d.sub,window:clamp(d.window??.3,0,1),volume:clamp(d.volume??.75,0,1),bass:clamp(d.bass??12,0,24)});}catch(e){}}
+function save(){localStorage.setItem(saveKey,JSON.stringify({car:S.car,money:S.money,engine:S.engine,exhaust:S.exhaust,sub:S.sub,window:S.window,volume:S.volume,bass:S.bass}));say('Прогресс сохранён.');}
 function say(t){S.toast=t;S.toastTime=3;$('status').textContent=t;}
-function updateUI(){$('money').textContent='₽ '+Math.floor(S.money).toLocaleString('ru-RU');$('engineLvl').textContent=S.engine+' ур.';$('exhaustLvl').textContent=S.exhaust?'Установлен':'Нет';$('subLvl').textContent=S.sub?'Установлен':'Нет';$('window').value=Math.round(S.window*100);$('windowVal').textContent=Math.round(S.window*100)+'%';$('volume').value=Math.round(S.volume*100);$('volVal').textContent=Math.round(S.volume*100)+'%';$('bass').value=S.bass;$('bassVal').textContent='+'+S.bass+' dB · 36 Hz';$('telemetry').textContent=Math.round(S.rpm)+' об/мин · '+Math.round(S.speed)+' км/ч';}
+function updateUI(){const set=(id,value)=>{const el=$(id);if(el)el.textContent=value};set('money','₽ '+Math.floor(S.money).toLocaleString('ru-RU'));set('engineLvl',S.engine+' ур.');set('exhaustLvl',S.exhaust?'Установлен':'Нет');set('subLvl',S.sub?'Установлен':'Нет');if($('window'))$('window').value=Math.round(S.window*100);set('windowVal',Math.round(S.window*100)+'%');if($('volume'))$('volume').value=Math.round(S.volume*100);set('volVal',Math.round(S.volume*100)+'%');if($('bass'))$('bass').value=S.bass;set('bassVal','+'+S.bass+' dB · 36 Hz');set('telemetry',Math.round(S.rpm)+' об/мин · '+Math.round(S.speed)+' км/ч');set('selectedCarName',carNames[S.car]||'ВАЗ 2112');document.querySelectorAll('[data-car]').forEach(b=>b.classList.toggle('selected',b.dataset.car===S.car));}
 function initAudio(){
  if(audio)return;
  const AC=window.AudioContext||window.webkitAudioContext;if(!AC){say('Web Audio API не поддерживается.');return}
@@ -277,7 +291,7 @@ function particles(dt){for(let i=S.smoke.length-1;i>=0;i--){let p=S.smoke[i];p.x
 function puff(x,y,n=2,type='exhaust'){for(let i=0;i<n&&S.smoke.length<140;i++){const tire=type==='tire';S.smoke.push({x:x+(Math.random()-.5)*(tire?16:7),y:y+(Math.random()-.5)*(tire?5:4),vx:(tire?-34:-24)-Math.random()*(tire?34:20),vy:-12-Math.random()*(tire?32:22),life:(tire?.65:1.05)+Math.random()*(tire?.35:.55),r:(tire?5:3)+Math.random()*(tire?8:5),type})}}
 function drawParticles(){for(const p of S.smoke){ctx.globalAlpha=clamp(p.life,0,1)*(p.type==='tire'?.24:.19);ctx.fillStyle=p.type==='tire'?'#777d85':'#aeb5bc';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;for(const p of S.sparks){ctx.globalAlpha=clamp(p.life*3,0,1);ctx.fillStyle='#ffb44d';ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1}
 function bubble(t,x,y){ctx.font='bold 15px Arial';let w=ctx.measureText(t).width+26;rounded(x-w/2,y-31,w,28,8,'#f3edda');ctx.fillStyle='#18202a';ctx.textAlign='center';ctx.fillText(t,x,y-12);ctx.textAlign='left'}
-function draw(){ctx.clearRect(0,0,W,H);sky();club();road();drawParticles();lada2112();
+function drawSelectedCar(){if(S.car==='2112'){lada2112();return}if(S.car==='nine'){ctx.save();ctx.translate(540,97);lada2109();ctx.restore();return}drawAltCar(S.car==='priora'?'#e7e8e4':'#285d99',S.car==='priora'?'priora':'seven')}\nfunction drawAltCar(paint,kind){ctx.save();ctx.translate(790,590);ctx.scale(1.88,1.88);const isSeven=kind==='seven';ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(0,0,205,15,0,0,Math.PI*2);ctx.fill();let g=ctx.createLinearGradient(0,-135,0,0);g.addColorStop(0,paint);g.addColorStop(.4,isSeven?'#12345c':'#aeb7c0');g.addColorStop(1,'#080c12');ctx.fillStyle=g;ctx.beginPath();if(isSeven){ctx.moveTo(-202,-25);ctx.lineTo(-198,-65);ctx.lineTo(-175,-78);ctx.lineTo(-132,-82);ctx.lineTo(-105,-128);ctx.lineTo(72,-128);ctx.lineTo(111,-83);ctx.lineTo(185,-75);ctx.lineTo(202,-58);ctx.lineTo(202,-23);ctx.lineTo(185,-12);ctx.lineTo(-185,-12)}else{ctx.moveTo(-202,-25);ctx.lineTo(-198,-65);ctx.quadraticCurveTo(-190,-80,-160,-83);ctx.lineTo(-130,-88);ctx.lineTo(-106,-125);ctx.quadraticCurveTo(-90,-139,-60,-139);ctx.lineTo(43,-139);ctx.quadraticCurveTo(73,-137,96,-112);ctx.lineTo(132,-85);ctx.lineTo(186,-76);ctx.quadraticCurveTo(202,-67,202,-48);ctx.lineTo(202,-24);ctx.lineTo(185,-12);ctx.lineTo(-185,-12)}ctx.closePath();ctx.fill();ctx.strokeStyle='#b9c5d0';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#08131e';ctx.beginPath();if(isSeven){ctx.moveTo(-126,-88);ctx.lineTo(-104,-121);ctx.lineTo(65,-121);ctx.lineTo(91,-87);ctx.closePath()}else{ctx.moveTo(-122,-91);ctx.lineTo(-100,-130);ctx.lineTo(37,-130);ctx.lineTo(83,-91);ctx.closePath()}ctx.fill();ctx.strokeStyle='#53677a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(isSeven?-27:-39,-132);ctx.lineTo(isSeven?-27:-39,-86);ctx.stroke();ctx.fillStyle='#dce6e9';ctx.fillRect(181,-59,17,14);ctx.fillStyle='#f0a94f';ctx.fillRect(172,-57,7,13);ctx.fillStyle='#9daab7';ctx.fillRect(185,-20,17,6);ctx.fillStyle='#b91e37';ctx.fillRect(-201,-59,9,24);ctx.fillStyle='#171d25';ctx.fillRect(-172,-14,344,6);alloyWheel(-125,-8,29,'sport');alloyWheel(130,-8,29,'sport');ctx.strokeStyle='#ffffff55';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-153,-78);ctx.lineTo(-116,-120);ctx.moveTo(-28,-135);ctx.lineTo(42,-134);ctx.stroke();ctx.restore()}\nfunction draw(){ctx.clearRect(0,0,W,H);ctx.save();if(S.gas&&S.started){ctx.translate((Math.random()-.5)*1.5,(Math.random()-.5)*1.2)}ctx.clearRect(0,0,W,H);sky();club();road();drawParticles();drawSelectedCar();
 if(S.toastTime>0)bubble(S.toast,640,165)
  if(S.mode==='race'&&S.race){rounded(20,80,330,92,8,'#07101dcc');text('402 М • '+Math.floor(S.dist)+' м',38,110,20,'#b7ff5a');text('СКОРОСТЬ '+Math.round(S.speed)+' км/ч',38,140,17);text('ПЕРЕДАЧА '+S.gear,38,164,15)}
 }
@@ -287,7 +301,7 @@ function tick(t){let dt=Math.min(.04,(t-last)/1000||.016);last=t;S.phase+=dt;S.t
  if(S.drive>0){S.drive-=dt;S.speed=clamp(S.speed+35*dt,0,130);if(S.drive<=0){S.money+=180;S.speed=0;S.mode='club';S.camera='side';say('Поездка завершена: +180 ₽');updateUI()}}
  if(S.mode==='race'&&S.race){if(S.race.count>0){S.race.count-=dt;if(S.race.count<=0)S.race.go=true}else if(S.race.go&&!S.race.done){let accel=(22+S.engine*5)*(S.gas?1:.14);S.speed=clamp(S.speed+accel*dt,0,210);S.dist+=S.speed/3.6*dt;S.race.opp+=(.7+Math.random()*.15)*dt*55;if(S.dist>=402||S.race.opp>=402){S.race.done=true;let win=S.dist>=402&&S.dist>=S.race.opp;S.race.result=win?'ПОБЕДА! +250 ₽':'ФИНИШ. Попробуй ещё раз.';if(win)S.money+=250;say(S.race.result);S.speed=0;updateUI()}}}
  particles(dt);engineSound();draw();updateUI();raf=requestAnimationFrame(tick)}
-function start(){initAudio();S.started=true;$('overlay').style.display='none';say('Двигатель запущен. Добро пожаловать к клубу.');if(audio&&audio.state==='suspended')audio.resume()}
+function openGarage(){const g=$('garage');if(g){g.classList.toggle('hidden');if(!g.classList.contains('hidden'))g.scrollIntoView({behavior:'smooth',block:'nearest'});}}\nfunction selectCar(id){if(!carNames[id])return;S.car=id;save();updateUI();say('Выбран автомобиль: '+carNames[id]);$('garage').classList.add('hidden')}\nfunction start(){initAudio();S.started=true;$('overlay').style.display='none';say('Двигатель запущен. Добро пожаловать к клубу.');if(audio&&audio.state==='suspended')audio.resume()}
 function buy(type){let cost=type==='engine'?300+S.engine*250:type==='exhaust'?450:500;if(type==='engine'&&S.engine>=3||type!=='engine'&&S[type]){say('Уже установлено / максимальный уровень.');return}if(S.money<cost){say('Не хватает денег.');return}S.money-=cost;if(type==='engine')S.engine++;else S[type]=true;save();updateUI();say('Улучшение установлено.');}
 function shop(){let choice=prompt('ТЮНИНГ\\n1 — двигатель (300 ₽, далее дороже)\\n2 — выхлоп 4-2-1 (450 ₽)\\n3 — сабвуфер (500 ₽)');if(choice==='1')buy('engine');if(choice==='2')buy('exhaust');if(choice==='3')buy('sub')}
 function race(){let choice=prompt('Выбери соперника:\\n1 — синяя ВАЗ 2107\\n2 — бордовая ВАЗ 2109\\n3 — белая Приора');if(!['1','2','3'].includes(choice))return;S.mode='race';S.camera='side';S.race={count:3,go:false,opp:0,done:false,result:''};S.dist=0;S.speed=0;S.gear=1;S.gas=false;say('Заезд 402 метра. Жми газ и переключай передачи.')}
@@ -296,7 +310,7 @@ function policeEvent(){S.police=1;S.policeX=1280;siren(true);say('На задн�
 function girlEvent(){S.girl=1;say('Девушка у клуба предлагает прокатиться. Нажми «Согласиться».');}
 function acceptGirl(){if(!S.girl){say('Пока никто не предлагает поездку.');return}S.girl=0;S.drive=4.5;S.mode='drive';say('Ночная поездка началась.');}
 function gear(){S.gear= S.gear%5+1;if(S.mode==='race')S.speed=clamp(S.speed+4,0,210);tone(180,.04,'square',.05)}
-$('startBtn').onclick=start;
+$('startBtn').onclick=start;$('carsBtn').onclick=openGarage;$('closeGarage').onclick=()=> $('garage').classList.add('hidden');$('openGarageStart').onclick=openGarage;document.querySelectorAll('[data-car]').forEach(b=>b.addEventListener('click',()=>selectCar(b.dataset.car)));
 $('shopBtn').onclick=shop;$('raceBtn').onclick=race;$('saveBtn').onclick=save;$('resetBtn').onclick=()=>{if(confirm('Сбросить весь прогресс?')){localStorage.removeItem(saveKey);location.reload()}};
 $('gasBtn').onpointerdown=e=>{e.preventDefault();S.gas=true};['pointerup','pointerleave','pointercancel'].forEach(ev=>$('gasBtn').addEventListener(ev,()=>S.gas=false));
 $('beatBtn').onclick=()=>beatTimer? (stopBeat(),say('Демо-бит остановлен.')):startBeat();$('playBtn').onclick=()=>{const p=$('player');if(!p.src){say('Сначала загрузи аудиофайл или включи демо-бит.');return}p.paused?p.play():p.pause()};
