@@ -5,58 +5,42 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Ночной ДК — ВАЗ 2112</title>
 <style>
-:root{color-scheme:dark;--acid:#d5ff61;--muted:#87909d;--line:#29313d;--glass:rgba(10,14,20,.88)}
+:root{color-scheme:dark;--acid:#d5ff61;--muted:#9aa3ae}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{margin:0;min-height:100%;background:#080b10;color:#edf0f3;font-family:Arial,Helvetica,sans-serif}
-body{background:radial-gradient(ellipse at 50% -20%,#26303b 0,#10151d 42%,#080b10 78%);min-height:100vh}
+body{background:radial-gradient(ellipse at 50% -20%,#202a35 0,#10151d 42%,#080b10 78%)}
 button{font:inherit;color:inherit;cursor:pointer}
-.app{width:min(1480px,100%);margin:auto;padding:20px clamp(12px,3vw,42px) 28px}
-.topbar{height:64px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff14;margin-bottom:20px;gap:14px}
-.brand{display:flex;align-items:center;gap:13px;min-width:0}
-.brand-mark{width:37px;height:37px;border:1px solid #d5ff6177;border-radius:11px;display:grid;place-items:center;color:var(--acid);font-weight:900;font-size:18px;box-shadow:0 0 24px #d5ff611c}
-.brand-name{font-weight:900;letter-spacing:2.8px;font-size:14px}
-.brand-sub{color:var(--muted);font-size:9px;letter-spacing:2.4px;margin-top:4px}
-.top-right{display:flex;align-items:center;gap:10px}
-.live{display:flex;align-items:center;gap:7px;color:#aab3be;font-size:10px;letter-spacing:1.6px;text-transform:uppercase}
-.live:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 10px var(--acid)}
-.icon-button{background:#151b24;border:1px solid #303a47;border-radius:9px;padding:10px 14px;font-size:11px;letter-spacing:1px;text-transform:uppercase}
-.icon-button:hover,.icon-button:focus-visible{border-color:var(--acid);color:var(--acid)}
-.hero{display:flex;justify-content:space-between;align-items:end;margin:0 2px 14px;gap:15px}
-.eyebrow{font-size:10px;color:var(--acid);letter-spacing:3px;text-transform:uppercase;margin-bottom:7px}
-h1{font-size:clamp(23px,4vw,42px);line-height:1;margin:0;letter-spacing:-1.6px}
-.hero-note{max-width:290px;text-align:right;color:#8e99a7;font-size:11px;line-height:1.6}
-.stage-wrap{position:relative;border:1px solid #394451;border-radius:15px;overflow:hidden;background:#05070a;box-shadow:0 22px 65px #0009}
-.stage-wrap:after{content:"";pointer-events:none;position:absolute;inset:0;border:1px solid #ffffff0a;border-radius:15px;box-shadow:inset 0 0 80px #0005}
+.app{width:min(1120px,100%);margin:auto;padding:12px clamp(10px,2.4vw,28px) 18px}
+.topbar{height:46px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff12;margin-bottom:12px}
+.brand{display:flex;align-items:center;gap:9px}
+.brand-mark{width:29px;height:29px;border:1px solid #d5ff6177;border-radius:8px;display:grid;place-items:center;color:var(--acid);font-weight:900;font-size:13px}
+.brand-name{font-weight:900;letter-spacing:2px;font-size:11px}
+.brand-sub{color:#84909e;font-size:8px;letter-spacing:1.6px;margin-top:3px}
+.icon-button{background:#151b24;border:1px solid #303a47;border-radius:8px;padding:8px 11px;font-size:9px;letter-spacing:1px;text-transform:uppercase}
+.hero{margin:0 2px 10px}.eyebrow{font-size:9px;color:var(--acid);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:5px}
+h1{font-size:clamp(20px,3vw,30px);line-height:1;margin:0;letter-spacing:-.7px}
+.hero-note{display:none}
+.stage-wrap{position:relative;border:1px solid #303b48;border-radius:12px;overflow:hidden;background:#05070a;box-shadow:0 16px 45px #0008}
 canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
-.scene-tag{position:absolute;left:17px;top:16px;padding:9px 12px;border:1px solid #ffffff24;background:#080c12c9;backdrop-filter:blur(8px);border-radius:8px;font-size:9px;letter-spacing:2px;color:#d9e0e8}
-.scene-tag b{color:var(--acid);font-weight:700}
-.scene-caption{position:absolute;right:17px;bottom:16px;text-align:right;text-shadow:0 2px 8px #000}
-.scene-caption strong{display:block;font-size:clamp(14px,2vw,21px);letter-spacing:2px}
-.scene-caption span{font-size:9px;letter-spacing:2px;color:#c0c6ce}
-.bottom-bar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 3px 0}
-.selected-info{display:flex;align-items:center;gap:12px;min-width:0}
-.car-index{font-size:10px;color:var(--acid);letter-spacing:2px}
-.selected-name{font-size:17px;font-weight:800;letter-spacing:.5px}
-.selected-type{font-size:10px;color:var(--muted);margin-top:4px}
-.choose-button{border:1px solid var(--acid);background:var(--acid);color:#10150a;border-radius:8px;padding:13px 18px;font-size:10px;letter-spacing:1.5px;font-weight:900;text-transform:uppercase;white-space:nowrap;box-shadow:0 5px 25px #d5ff611c}
-.choose-button:hover{background:#e2ff91;transform:translateY(-1px)}
-.garage{margin-top:17px;padding:18px;border:1px solid #303a47;border-radius:13px;background:linear-gradient(145deg,#151c26,#0d1219)}
-.garage.hidden{display:none}
-.garage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:15px}
-.garage-kicker{font-size:9px;letter-spacing:2.5px;color:var(--acid);margin-bottom:5px}
-.garage-title{font-size:18px;font-weight:800}
-.close-garage{background:transparent;border:1px solid #394451;border-radius:7px;padding:8px 12px;color:#aab3be;font-size:10px;text-transform:uppercase;letter-spacing:1px}
-.car-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.car-card{min-width:0;text-align:left;padding:9px;border:1px solid #303a47;background:#101720;border-radius:10px;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,background .15s,transform .15s}
-.car-card:hover{border-color:#81905e;transform:translateY(-2px)}
-.car-card.selected{border-color:var(--acid);background:#19221b;box-shadow:inset 0 0 0 1px #d5ff6122}
-.car-art{height:82px;position:relative;display:block;overflow:hidden;border-radius:6px;background:linear-gradient(180deg,#1d2937,#0b1017)}
-.car-art:before{content:"";position:absolute;left:8%;right:8%;bottom:18px;height:27px;border-radius:18px 22px 7px 7px;background:var(--paint);box-shadow:inset 0 5px 7px #ffffff55,inset 0 -7px 8px #0008}
-.car-art:after{content:"";position:absolute;left:27%;width:46%;bottom:42px;height:24px;border:3px solid #748394;border-bottom:0;border-radius:20px 22px 0 0;background:linear-gradient(130deg,#a8d1e755,#101d2bcc 70%)}
-.art-2112{--paint:linear-gradient(#697482,#242c37 60%,#090d13)}.art-priora{--paint:linear-gradient(#f5f5ee,#aeb8c2 60%,#596574)}.art-nine{--paint:linear-gradient(#b64a61,#702036 60%,#2d0b18)}.art-seven{--paint:linear-gradient(#4b86c7,#164477 60%,#081d37)}
-.car-card b{font-size:12px;letter-spacing:.5px}.car-card small{font-size:9px;color:#8f9ba9;line-height:1.4}.car-card em{font-size:8px;font-style:normal;letter-spacing:1.5px;color:var(--acid);text-transform:uppercase}
-.footer{margin-top:19px;border-top:1px solid #ffffff12;padding-top:12px;display:flex;justify-content:space-between;color:#697583;font-size:9px;letter-spacing:1.2px;text-transform:uppercase}
-@media(max-width:700px){.app{padding:10px 10px 20px}.topbar{height:54px;margin-bottom:16px}.brand-name{font-size:12px}.live{display:none}.hero-note{display:none}.scene-tag{top:8px;left:8px;padding:7px;font-size:8px}.scene-caption{right:9px;bottom:9px}.bottom-bar{padding-top:12px}.car-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.car-art{height:68px}.garage{padding:12px}.footer{font-size:8px}}
+.scene-tag,.scene-caption{display:none}
+.bottom-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 2px 0}
+.selected-info{min-width:0}.car-index{font-size:8px;color:var(--acid);letter-spacing:2px;margin-bottom:3px}
+.selected-name{font-size:15px;font-weight:800;letter-spacing:.3px}.selected-type{font-size:9px;color:var(--muted);margin-top:3px}
+.choose-button{border:1px solid var(--acid);background:var(--acid);color:#10150a;border-radius:8px;padding:11px 14px;font-size:9px;letter-spacing:1.2px;font-weight:900;text-transform:uppercase;white-space:nowrap}
+.garage{margin-top:12px;padding:14px;border:1px solid #303a47;border-radius:12px;background:linear-gradient(145deg,#151c26,#0d1219)}
+.garage.hidden{display:none}.garage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.garage-kicker{font-size:8px;letter-spacing:2px;color:var(--acid);margin-bottom:4px}.garage-title{font-size:16px;font-weight:800}
+.close-garage{background:transparent;border:1px solid #394451;border-radius:7px;padding:7px 10px;color:#aab3be;font-size:9px;text-transform:uppercase}
+.car-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.car-card{min-width:0;text-align:left;padding:8px;border:1px solid #303a47;background:#101720;border-radius:9px;display:flex;flex-direction:column;gap:6px}
+.car-card.selected{border-color:var(--acid);background:#19221b}
+.car-art{height:58px;position:relative;display:block;overflow:hidden;border-radius:5px;background:linear-gradient(180deg,#1d2937,#0b1017)}
+.car-art:before{content:"";position:absolute;left:8%;right:8%;bottom:13px;height:20px;border-radius:15px 20px 5px 5px;background:var(--paint)}
+.car-art:after{content:"";position:absolute;left:25%;width:48%;bottom:31px;height:18px;border:2px solid #748394;border-bottom:0;border-radius:15px 18px 0 0;background:#172b3b}
+.art-2112{--paint:linear-gradient(#e4e6e5,#89939c 65%,#323b43)}.art-priora{--paint:linear-gradient(#f5f5ee,#aeb8c2 60%,#596574)}.art-nine{--paint:linear-gradient(#a94b60,#702036 60%,#2d0b18)}.art-seven{--paint:linear-gradient(#4b86c7,#164477 60%,#081d37)}
+.car-card b{font-size:11px}.car-card small{font-size:8px;color:#8f9ba9;line-height:1.35}.car-card em{font-size:7px;font-style:normal;letter-spacing:1px;color:var(--acid);text-transform:uppercase}
+.footer{display:none}
+@media(max-width:600px){.app{padding:8px 9px 14px}.topbar{height:40px;margin-bottom:10px}.brand-name{font-size:10px}.brand-sub{font-size:7px}.hero{margin-bottom:8px}.eyebrow{font-size:8px}.car-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.car-art{height:52px}.garage{padding:10px}.selected-name{font-size:14px}.choose-button{padding:10px 11px;font-size:8px}}
 </style>
 </head>
 <body>
@@ -65,11 +49,10 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
  <div class="brand"><div class="brand-mark">СК</div><div><div class="brand-name">СЕЛЬСКИЙ КЛУБ</div><div class="brand-sub">НОЧНАЯ СМЕНА · 2004</div></div></div>
  <div class="top-right"><div class="live">Ночная встреча</div><button class="icon-button" id="carsBtn">Автопарк ↗</button></div>
 </header>
-<section class="hero"><div><div class="eyebrow">Двор · музыка · машины</div><h1>После полуночи.</h1></div><div class="hero-note">Знакомое место. Ночной воздух. Свои автомобили.<br>Встречаемся у клуба.</div></section>
+<section class="hero"><div><div class="eyebrow">НОЧНОЙ ДВОР · 2004</div><h1>Сельский клуб</h1></div></section>
 <div class="stage-wrap" id="stage">
  <canvas id="game" width="1280" height="720"></canvas>
- <div class="scene-tag"><b>01</b> / ЛОКАЦИЯ <span style="color:#788493">— СЕЛЬСКИЙ ДК</span></div>
- <div class="scene-caption"><strong>СЕЛЬСКИЙ КЛУБ</strong><span>2004 · НОЧЬ · 16:9</span></div>
+ 
 </div>
 <div class="bottom-bar"><div class="selected-info"><div><div class="car-index">ВАШ АВТОМОБИЛЬ</div><div class="selected-name" id="selectedCarName">ВАЗ 2112</div><div class="selected-type" id="selectedCarType">Хэтчбек · отечественный автопром</div></div></div><button class="choose-button" id="openGarage">Выбрать машину</button></div>
 <section id="garage" class="garage hidden">
@@ -81,7 +64,7 @@ canvas{display:block;width:100%;height:auto;aspect-ratio:16/9}
   <button class="car-card" data-car="seven"><span class="car-art art-seven"></span><b>ВАЗ 2107</b><small>Седан · синий</small><em>Выбрать автомобиль</em></button>
  </div>
 </section>
-<footer class="footer"><span>СЕЛЬСКИЙ КЛУБ · 2004</span><span>ВИЗУАЛЬНАЯ СБОРКА</span></footer>
+
 </div>
 <script>
 (()=>{
@@ -301,9 +284,9 @@ function puff(x,y,n=2,type='exhaust'){for(let i=0;i<n&&S.smoke.length<140;i++){c
 function drawParticles(){for(const p of S.smoke){ctx.globalAlpha=clamp(p.life,0,1)*(p.type==='tire'?.24:.19);ctx.fillStyle=p.type==='tire'?'#777d85':'#aeb5bc';ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fill()}ctx.globalAlpha=1;for(const p of S.sparks){ctx.globalAlpha=clamp(p.life*3,0,1);ctx.fillStyle='#ffb44d';ctx.fillRect(p.x,p.y,4,4)}ctx.globalAlpha=1}
 function bubble(t,x,y){ctx.font='bold 15px Arial';let w=ctx.measureText(t).width+26;rounded(x-w/2,y-31,w,28,8,'#f3edda');ctx.fillStyle='#18202a';ctx.textAlign='center';ctx.fillText(t,x,y-12);ctx.textAlign='left'}
 function drawSelectedCar(){if(S.car==='2112'){lada2112();return}if(S.car==='nine'){ctx.save();ctx.translate(540,97);lada2109();ctx.restore();return}drawAltCar(S.car==='priora'?'#e7e8e4':'#285d99',S.car==='priora'?'priora':'seven')}
-function drawAltCar(paint,kind){ctx.save();ctx.translate(790,590);ctx.scale(1.88,1.88);const isSeven=kind==='seven';ctx.fillStyle='#0009';ctx.beginPath();ctx.ellipse(0,0,205,15,0,0,Math.PI*2);ctx.fill();let g=ctx.createLinearGradient(0,-135,0,0);g.addColorStop(0,paint);g.addColorStop(.4,isSeven?'#12345c':'#aeb7c0');g.addColorStop(1,'#080c12');ctx.fillStyle=g;ctx.beginPath();if(isSeven){ctx.moveTo(-202,-25);ctx.lineTo(-198,-65);ctx.lineTo(-175,-78);ctx.lineTo(-132,-82);ctx.lineTo(-105,-128);ctx.lineTo(72,-128);ctx.lineTo(111,-83);ctx.lineTo(185,-75);ctx.lineTo(202,-58);ctx.lineTo(202,-23);ctx.lineTo(185,-12);ctx.lineTo(-185,-12)}else{ctx.moveTo(-202,-25);ctx.lineTo(-198,-65);ctx.quadraticCurveTo(-190,-80,-160,-83);ctx.lineTo(-130,-88);ctx.lineTo(-106,-125);ctx.quadraticCurveTo(-90,-139,-60,-139);ctx.lineTo(43,-139);ctx.quadraticCurveTo(73,-137,96,-112);ctx.lineTo(132,-85);ctx.lineTo(186,-76);ctx.quadraticCurveTo(202,-67,202,-48);ctx.lineTo(202,-24);ctx.lineTo(185,-12);ctx.lineTo(-185,-12)}ctx.closePath();ctx.fill();ctx.strokeStyle='#b9c5d0';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#08131e';ctx.beginPath();if(isSeven){ctx.moveTo(-126,-88);ctx.lineTo(-104,-121);ctx.lineTo(65,-121);ctx.lineTo(91,-87);ctx.closePath()}else{ctx.moveTo(-122,-91);ctx.lineTo(-100,-130);ctx.lineTo(37,-130);ctx.lineTo(83,-91);ctx.closePath()}ctx.fill();ctx.strokeStyle='#53677a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(isSeven?-27:-39,-132);ctx.lineTo(isSeven?-27:-39,-86);ctx.stroke();ctx.fillStyle='#dce6e9';ctx.fillRect(181,-59,17,14);ctx.fillStyle='#f0a94f';ctx.fillRect(172,-57,7,13);ctx.fillStyle='#9daab7';ctx.fillRect(185,-20,17,6);ctx.fillStyle='#b91e37';ctx.fillRect(-201,-59,9,24);ctx.fillStyle='#171d25';ctx.fillRect(-172,-14,344,6);alloyWheel(-125,-8,29,'sport');alloyWheel(130,-8,29,'sport');ctx.strokeStyle='#ffffff55';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-153,-78);ctx.lineTo(-116,-120);ctx.moveTo(-28,-135);ctx.lineTo(42,-134);ctx.stroke();ctx.restore()}
+function drawAltCar(paint,kind){drawReferenceCar(kind==='priora'?'priora':'seven')}
 function draw(){ctx.clearRect(0,0,W,H);ctx.save();if(S.gas&&S.started){ctx.translate((Math.random()-.5)*1.5,(Math.random()-.5)*1.2)}ctx.clearRect(0,0,W,H);sky();club();road();drawParticles();drawSelectedCar();
-if(S.toastTime>0)bubble(S.toast,640,165)
+
  if(S.mode==='race'&&S.race){rounded(20,80,330,92,8,'#07101dcc');text('402 М • '+Math.floor(S.dist)+' м',38,110,20,'#b7ff5a');text('СКОРОСТЬ '+Math.round(S.speed)+' км/ч',38,140,17);text('ПЕРЕДАЧА '+S.gear,38,164,15)}
 }
 function tick(t){
@@ -315,7 +298,7 @@ function tick(t){
  raf=requestAnimationFrame(tick);
 }
 function openGarage(){const g=$('garage');if(g){g.classList.toggle('hidden');if(!g.classList.contains('hidden'))g.scrollIntoView({behavior:'smooth',block:'nearest'});}}
-function selectCar(id){if(!carNames[id])return;S.car=id;save();updateUI();say('Выбран автомобиль: '+carNames[id]);$('garage').classList.add('hidden')}
+function selectCar(id){if(!carNames[id])return;S.car=id;try{localStorage.setItem(saveKey,JSON.stringify({car:S.car}));}catch(e){}updateUI();$('garage').classList.add('hidden')}
 function start(){initAudio();S.started=true;$('overlay').style.display='none';say('Двигатель запущен. Добро пожаловать к клубу.');if(audio&&audio.state==='suspended')audio.resume()}
 function buy(type){let cost=type==='engine'?300+S.engine*250:type==='exhaust'?450:500;if(type==='engine'&&S.engine>=3||type!=='engine'&&S[type]){say('Уже установлено / максимальный уровень.');return}if(S.money<cost){say('Не хватает денег.');return}S.money-=cost;if(type==='engine')S.engine++;else S[type]=true;save();updateUI();say('Улучшение установлено.');}
 function shop(){let choice=prompt('ТЮНИНГ\n1 — двигатель (300 ₽, далее дороже)\n2 — выхлоп 4-2-1 (450 ₽)\n3 — сабвуфер (500 ₽)');if(choice==='1')buy('engine');if(choice==='2')buy('exhaust');if(choice==='3')buy('sub')}
