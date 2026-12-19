@@ -58,7 +58,15 @@ input[type=range]{width:100%;accent-color:var(--lime)}input[type=file]{display:n
   <div id="hud"><span class="pill" id="modeHud">НОЧНОЙ ДК</span><span class="pill" id="telemetry">850 об/мин · 0 км/ч</span></div>
   <div id="overlay"><div class="box"><h1>ЗАПУСК ДВИГАТЕЛЯ</h1><div class="sub">Нажми, чтобы начать.</div><button id="startBtn">Завести двигатель и начать</button><p class="small">Текущий автомобиль: <b id="selectedCarName">ВАЗ 2112</b></p><button id="openGarageStart" class="secondary">Выбрать машину</button><p class="small">Пробел — газ / бернаут · Shift — передача · Esc — вернуться к клубу</p></div></div>
  </div>
- <div id="panels">
+ <section id="garage" class="panel garage hidden">
+  <div class="garage-head"><div><h3>АВТОПАРК • ВЫБОР МАШИНЫ</h3><div class="small">Выбери автомобиль для ночной встречи у сельского клуба.</div></div><button id="closeGarage" class="close-garage">Закрыть</button></div>
+  <div class="car-grid">
+   <button class="car-card" data-car="2112"><span class="car-art art-2112"></span><b>ВАЗ 2112</b><small>Пятидверный хэтчбек · тёмный графит</small><em>В гараже</em></button>
+   <button class="car-card" data-car="priora"><span class="car-art art-priora"></span><b>LADA Priora</b><small>Седан · белый перламутр</small><em>В гараже</em></button>
+   <button class="car-card" data-car="nine"><span class="car-art art-nine"></span><b>ВАЗ 2109</b><small>Угловатый хэтчбек · бордовый</small><em>В гараже</em></button>
+   <button class="car-card" data-car="seven"><span class="car-art art-seven"></span><b>ВАЗ 2107</b><small>Классический седан · синий</small><em>В гараже</em></button>
+  </div><div class="garage-foot">Выбор сохраняется вместе с игровым прогрессом.</div>
+ </section>\n <div id="panels">
   <section class="panel"><h3>МАГНИТОЛА • ЗВУК В САЛОНЕ</h3>
    <div class="controls"><label class="filebtn" for="audioFile">Вставить трек в магнитолу</label><input id="audioFile" type="file" accept=".mp3,audio/mpeg"><button id="beatBtn">Включить клубный микс</button><button id="playBtn">Пауза</button></div>
    <audio id="player" loop></audio>
@@ -310,7 +318,7 @@ function policeEvent(){S.police=1;S.policeX=1280;siren(true);say('На задн�
 function girlEvent(){S.girl=1;say('Девушка у клуба предлагает прокатиться. Нажми «Согласиться».');}
 function acceptGirl(){if(!S.girl){say('Пока никто не предлагает поездку.');return}S.girl=0;S.drive=4.5;S.mode='drive';say('Ночная поездка началась.');}
 function gear(){S.gear= S.gear%5+1;if(S.mode==='race')S.speed=clamp(S.speed+4,0,210);tone(180,.04,'square',.05)}
-$('startBtn').onclick=start;$('carsBtn').onclick=openGarage;$('closeGarage').onclick=()=> $('garage').classList.add('hidden');$('openGarageStart').onclick=openGarage;document.querySelectorAll('[data-car]').forEach(b=>b.addEventListener('click',()=>selectCar(b.dataset.car)));
+$('startBtn').onclick=start;$('carsBtn').onclick=openGarage;if($('closeGarage'))$('closeGarage').onclick=()=> $('garage').classList.add('hidden');$('openGarageStart').onclick=openGarage;document.querySelectorAll('[data-car]').forEach(b=>b.addEventListener('click',()=>selectCar(b.dataset.car)));
 $('shopBtn').onclick=shop;$('raceBtn').onclick=race;$('saveBtn').onclick=save;$('resetBtn').onclick=()=>{if(confirm('Сбросить весь прогресс?')){localStorage.removeItem(saveKey);location.reload()}};
 $('gasBtn').onpointerdown=e=>{e.preventDefault();S.gas=true};['pointerup','pointerleave','pointercancel'].forEach(ev=>$('gasBtn').addEventListener(ev,()=>S.gas=false));
 $('beatBtn').onclick=()=>beatTimer? (stopBeat(),say('Демо-бит остановлен.')):startBeat();$('playBtn').onclick=()=>{const p=$('player');if(!p.src){say('Сначала загрузи аудиофайл или включи демо-бит.');return}p.paused?p.play():p.pause()};
