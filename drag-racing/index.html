@@ -317,9 +317,17 @@ function drawReferenceCar(kind){
  ctx.restore();
 }if(S.car==='nine'){ctx.save();ctx.translate(540,97);lada2109();ctx.restore();return}drawAltCar(S.car==='priora'?'#e7e8e4':'#285d99',S.car==='priora'?'priora':'seven')}
 function drawAltCar(paint,kind){drawReferenceCar(kind==='priora'?'priora':'seven')}
-function draw(){ctx.clearRect(0,0,W,H);ctx.save();if(S.gas&&S.started){ctx.translate((Math.random()-.5)*1.5,(Math.random()-.5)*1.2)}ctx.clearRect(0,0,W,H);sky();club();road();drawParticles();drawSelectedCar();
-
- if(S.mode==='race'&&S.race){rounded(20,80,330,92,8,'#07101dcc');text('402 М • '+Math.floor(S.dist)+' м',38,110,20,'#b7ff5a');text('СКОРОСТЬ '+Math.round(S.speed)+' км/ч',38,140,17);text('ПЕРЕДАЧА '+S.gear,38,164,15)}
+function draw(){
+ if(!ctx)return;
+ ctx.save();
+ try{
+  ctx.setTransform(1,0,0,1,0,0);
+  ctx.clearRect(0,0,W,H);
+  if(S.gas&&S.started)ctx.translate((Math.random()-.5)*1.5,(Math.random()-.5)*1.2);
+  sky();club();road();drawParticles();drawSelectedCar();
+  if(S.mode==='race'&&S.race){rounded(20,80,330,92,8,'#07101dcc');text('402 М • '+Math.floor(S.dist)+' м',38,110,20,'#b7ff5a');text('СКОРОСТЬ '+Math.round(S.speed)+' км/ч',38,140,17);text('ПЕРЕДАЧА '+S.gear,38,164,15)}
+ }catch(err){console.error('Scene render error:',err);ctx.setTransform(1,0,0,1,0,0);ctx.clearRect(0,0,W,H);ctx.fillStyle='#111923';ctx.fillRect(0,0,W,H);ctx.fillStyle='#e7edf3';ctx.font='bold 24px Arial';ctx.fillText('Ошибка отображения сцены',40,70);ctx.font='16px Arial';ctx.fillText(String(err&&err.message||err).slice(0,90),40,105)}
+ finally{ctx.restore()}
 }
 function tick(t){
  let dt=Math.min(.04,(t-last)/1000||.016);
@@ -347,7 +355,7 @@ window.addEventListener('keydown',e=>{if(e.code==='Escape')$('garage').classList
 ['gesturestart','gesturechange','gestureend'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches&&e.touches.length>1)e.preventDefault()},{passive:false});
 document.addEventListener('dblclick',e=>e.preventDefault(),{passive:false});
-load();S.started=true;updateUI();raf=requestAnimationFrame(tick);
+load();S.started=true;updateUI();draw();raf=requestAnimationFrame(tick);
 })();
 </script>
 </body></html>
