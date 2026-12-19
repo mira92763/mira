@@ -315,8 +315,8 @@ function drawReferenceCar(kind){
  ctx.fillStyle='#e7edf0';ctx.fillRect(300,-82,15,20);ctx.fillStyle='#fff4d8';ctx.fillRect(303,-78,9,7);ctx.fillStyle='#d88a48';ctx.fillRect(301,-67,12,5);ctx.fillStyle='#20262e';ctx.fillRect(300,-55,18,8);ctx.fillStyle='#aab2b8';ctx.fillRect(300,-31,19,7);
  for(const x of [wheelFront,wheelRear]){ctx.strokeStyle=isNine?'#37131d':'#3b4148';ctx.lineWidth=7;ctx.beginPath();ctx.arc(x,wheelY,53,Math.PI,Math.PI*2);ctx.stroke();ctx.fillStyle='#090c10';ctx.beginPath();ctx.arc(x,wheelY,39,0,Math.PI*2);ctx.fill();ctx.fillStyle='#aeb5ba';ctx.beginPath();ctx.arc(x,wheelY,32,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#707982';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x,wheelY,25,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#353d45';ctx.beginPath();ctx.arc(x,wheelY,10,0,Math.PI*2);ctx.fill();for(let i=0;i<5;i++){let a=i*Math.PI*2/5;ctx.fillStyle='#e2e5e6';ctx.beginPath();ctx.arc(x+Math.cos(a)*17,wheelY+Math.sin(a)*17,3,0,Math.PI*2);ctx.fill();}}
  ctx.restore();
-}if(S.car==='nine'){ctx.save();ctx.translate(540,97);lada2109();ctx.restore();return}drawAltCar(S.car==='priora'?'#e7e8e4':'#285d99',S.car==='priora'?'priora':'seven')}
-function drawAltCar(paint,kind){drawReferenceCar(kind==='priora'?'priora':'seven')}
+}
+function drawAltCar(paint,kind){drawReferenceCar(kind==='priora'?'priora':'seven');}
 function draw(){
  if(!ctx)return;
  ctx.save();
